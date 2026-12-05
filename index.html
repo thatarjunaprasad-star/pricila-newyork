@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricila NewYork | Global Journalism & Cumilla Community Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display for Editorial Masthead/Headlines & Inter for UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Tone.js for Web Audio Synthesis in Podcast Player (no external audio URLs needed) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        editorial: {
+                            paper: '#FAF9F6',
+                            ink: '#121316',
+                            accent: '#991B1B', // Deep Crimson Editorial Accent
+                            gold: '#B45309',
+                            slate: '#334155',
+                            darkBg: '#0F1115',
+                            darkCard: '#181B21',
+                            darkBorder: '#2A2F3A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            color-scheme: light;
+            --youth-pink: #f04f91;
+            --youth-violet: #7956e8;
+            --youth-teal: #17aeb0;
+            --youth-lime: #d7ed62;
+        }
+
+        body.youth-site {
+            background-color: #fffaf8;
+            background-image:
+                radial-gradient(ellipse at 4% 14%, rgba(255, 202, 221, 0.32), transparent 25rem),
+                radial-gradient(ellipse at 93% 36%, rgba(195, 234, 229, 0.24), transparent 28rem),
+                radial-gradient(ellipse at 12% 78%, rgba(229, 218, 255, 0.28), transparent 30rem);
+        }
+
+        html.dark body.youth-site {
+            color-scheme: dark;
+            background-color: #13121b;
+            background-image:
+                radial-gradient(ellipse at 4% 14%, rgba(122, 48, 92, 0.16), transparent 25rem),
+                radial-gradient(ellipse at 93% 36%, rgba(31, 98, 102, 0.14), transparent 28rem),
+                radial-gradient(ellipse at 12% 78%, rgba(82, 57, 134, 0.17), transparent 30rem);
+        }
+
+        .youth-wordmark span {
+            background: linear-gradient(110deg, #ed4e8d 8%, #8d55e9 55%, #149fa7 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .youth-hero {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            border-radius: 2rem;
+            background:
+                radial-gradient(circle at 4% 100%, rgba(255, 190, 216, 0.9), transparent 30%),
+                radial-gradient(circle at 96% 4%, rgba(198, 185, 255, 0.82), transparent 36%),
+                linear-gradient(120deg, #fff1e9 0%, #fff8f1 42%, #e8fbf7 100%);
+            box-shadow: 0 24px 70px rgba(111, 66, 104, 0.13);
+        }
+
+        html.dark .youth-hero {
+            border-color: rgba(255, 255, 255, 0.12);
+            background:
+                radial-gradient(circle at 4% 100%, rgba(132, 46, 91, 0.37), transparent 30%),
+                radial-gradient(circle at 96% 4%, rgba(81, 57, 141, 0.4), transparent 36%),
+                linear-gradient(120deg, #211921 0%, #211e2c 46%, #152728 100%);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+        }
+
+        .youth-hero::before,
+        .youth-hero::after {
+            position: absolute;
+            z-index: -1;
+            content: "";
+            pointer-events: none;
+            filter: blur(1px);
+        }
+
+        .youth-hero::before {
+            top: -5rem;
+            left: 34%;
+            width: 15rem;
+            height: 15rem;
+            border-radius: 42% 58% 63% 37% / 43% 38% 62% 57%;
+            background: rgba(255, 211, 76, 0.22);
+            transform: rotate(28deg);
+        }
+
+        .youth-hero::after {
+            right: 34%;
+            bottom: -7rem;
+            width: 19rem;
+            height: 15rem;
+            border-radius: 55% 45% 36% 64% / 51% 48% 52% 49%;
+            background: rgba(71, 209, 195, 0.17);
+            transform: rotate(-18deg);
+        }
+
+        .youth-photo-frame {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .youth-photo-frame::before {
+            position: absolute;
+            z-index: -1;
+            inset: 1rem -0.75rem -0.75rem 1rem;
+            border-radius: 1.65rem;
+            background: linear-gradient(135deg, #f8a844, #ee5d99 48%, #8063e8);
+            content: "";
+            transform: rotate(3deg);
+        }
+
+        .youth-photo-frame img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 36%;
+        }
+
+        .youth-flower {
+            position: absolute;
+            width: 5rem;
+            height: 5rem;
+            color: #ee5d99;
+            opacity: 0.68;
+            pointer-events: none;
+        }
+
+        .youth-flower circle:last-child {
+            fill: #f4c84e;
+            stroke: #fff8ed;
+            stroke-width: 2;
+        }
+
+        .youth-float {
+            animation: youth-float 5s ease-in-out infinite;
+        }
+
+        @keyframes youth-float {
+            0%, 100% { transform: translateY(0) rotate(-8deg); }
+            50% { transform: translateY(-9px) rotate(2deg); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Custom Scrollbar for Chat Windows & Dropdowns */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.7);
+        }
+
+        /* Editorial Double Border Rule */
+        .editorial-rule {
+            border-top: 3px double currentColor;
+        }
+        .editorial-rule-bottom {
+            border-bottom: 3px double currentColor;
+        }
+
+        /* Animated Audio Equalizer Bars */
+        @keyframes equalize {
+            0%, 100% { height: 25%; }
+            50% { height: 100%; }
+        }
+        .eq-bar {
+            animation: equalize 0.8s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+            .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.1s; }
+        .eq-bar:nth-child(5) { animation-delay: 0.3s; }
+        .paused .eq-bar {
+            animation-play-state: paused;
+            height: 30% !important;
+        }
+    </style>
+</head>
+<body class="youth-site bg-editorial-paper text-editorial-ink dark:bg-editorial-darkBg dark:text-gray-100 transition-colors duration-300 antialiased selection:bg-red-800 selection:text-white">
+
+    <!-- Top Live Edition & Weather/Market Ticker -->
+    <div class="bg-editorial-ink text-gray-200 dark:bg-black border-b border-gray-800 text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center space-x-3">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-red-700 text-white font-semibold uppercase tracking-wider text-[10px]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> Live Edition
+                </span>
+                <span id="live-date-display" class="font-medium text-gray-300">Saturday, December 5, 2026</span>
+                <span class="hidden sm:inline text-gray-500">|</span>
+                <span class="hidden sm:inline text-gray-400">New York • Cumilla • Dhaka</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex items-center space-x-2 text-amber-400/90">
+                    <i data-lucide="radio" class="w-3.5 h-3.5"></i>
+                    <span class="truncate max-w-xs lg:max-w-md">Breaking: Cumilla Healthcare & Fisheries AI Solvency Initiatives Expand Across Region</span>
+                </div>
+                <button id="theme-toggle" aria-label="Toggle Dark Mode" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-200 transition cursor-pointer">
+                    <i id="theme-icon-dark" data-lucide="moon" class="w-3.5 h-3.5 hidden"></i>
+                    <i id="theme-icon-light" data-lucide="sun" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span id="theme-label" class="text-[11px] font-medium">Dark Mode</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Masthead Header -->
+    <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-5 border-b border-gray-300 dark:border-editorial-darkBorder">
+            <!-- Left Meta -->
+            <div class="hidden lg:flex flex-col text-xs text-gray-600 dark:text-gray-400 space-y-1 w-56">
+                <span class="font-semibold uppercase tracking-widest text-editorial-accent dark:text-red-400">Vol. XIV • No. 342</span>
+                <span>International & Regional Desk</span>
+                <span>ISSN 2894-901X</span>
+            </div>
+
+            <!-- Center Brand Masthead -->
+            <div class="text-center">
+                <a href="#" class="inline-block group">
+                    <h1 class="youth-wordmark font-serif text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-editorial-ink dark:text-white group-hover:opacity-90 transition">
+                        Pricila <span class="text-editorial-accent dark:text-red-500 italic">NewYork</span>
+                    </h1>
+                </a>
+                <p class="mt-1.5 text-xs sm:text-sm uppercase tracking-[0.22em] text-gray-600 dark:text-gray-400 font-medium">
+                    Global Perspectives • Medical Solvency • Cumilla Community Desk
+                </p>
+            </div>
+
+            <!-- Right Quick Actions -->
+            <div class="flex items-center gap-2.5">
+                <a href="#ai-solvency-hubs" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-editorial-ink text-white dark:bg-white dark:text-editorial-ink hover:opacity-90 transition flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400 dark:text-red-600"></i>
+                    Ask Pricila AI
+                </a>
+                <a href="#donation-section" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-editorial-accent text-editorial-accent dark:border-red-500 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition flex items-center gap-1.5">
+                    <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i>
+                    Education Fund
+                </a>
+            </div>
+        </div>
+
+        <!-- Primary Navigation Bar -->
+        <nav class="sticky top-0 z-40 bg-editorial-paper/95 dark:bg-editorial-darkBg/95 backdrop-blur-md editorial-rule-bottom border-gray-800 dark:border-gray-600 py-2.5 mt-1">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- News Category Filter Tabs -->
+                <div class="flex items-center overflow-x-auto no-scrollbar space-x-1 sm:space-x-2 py-1" id="category-tabs">
+                    <button data-category="all" class="cat-btn active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-editorial-accent text-white transition cursor-pointer whitespace-nowrap">
+                        All News
+                    </button>
+                    <button data-category="Sports" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800 transition cursor-pointer whitespace-nowrap">
+                        Sports
+                    </button>
+                    <button data-category="Medicine" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800 transition cursor-pointer whitespace-nowrap">
+                        Medicine
+                    </button>
+                    <button data-category="International" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800 transition cursor-pointer whitespace-nowrap">
+                        International
+                    </button>
+                    <button data-category="Bangladesh News" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800 transition cursor-pointer whitespace-nowrap">
+                        Bangladesh News
+                    </button>
+                </div>
+
+                <!-- Right Side Nav Links & Community & Local Services Dropdown -->
+                <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+                    <a href="#jhawtala-blogs" class="hidden xl:inline-flex items-center gap-1 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:text-editorial-accent dark:hover:text-red-400 transition">
+                        <i data-lucide="home" class="w-3.5 h-3.5"></i> Jhawtala Homes
+                    </a>
+                    <a href="#twoptjabs-section" class="hidden xl:inline-flex items-center gap-1 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:text-editorial-accent dark:hover:text-red-400 transition">
+                        <i data-lucide="mic" class="w-3.5 h-3.5"></i> Twoptjabs & Podcast
+                    </a>
+
+                    <!-- Community & Local Services Dropdown -->
+                    <div class="relative" id="services-dropdown-container">
+                        <button id="services-dropdown-btn" class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+                            <i data-lucide="building-2" class="w-4 h-4"></i>
+                            <span>Community & Local Services</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" id="services-chevron"></i>
+                        </button>
+
+                        <!-- Dropdown Menu -->
+                        <div id="services-dropdown-menu" class="hidden absolute right-0 mt-2 w-80 sm:w-96 rounded-xl bg-white dark:bg-editorial-darkCard shadow-2xl border border-gray-200 dark:border-editorial-darkBorder z-50 overflow-hidden">
+                            <div class="px-4 py-3 bg-gray-50 dark:bg-gray-900/60 border-b border-gray-200 dark:border-editorial-darkBorder flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-white">Verified Partner Directory</h3>
+                                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Click any service for hours, desk & booking details</p>
+                                </div>
+                                <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">9 Active</span>
+                            </div>
+                            <div id="services-list" class="max-h-96 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-800">
+                                <!-- Populated dynamically via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Youth-focused community welcome -->
+    <section class="max-w-7xl mx-auto px-4 pt-3 pb-8" aria-labelledby="welcome-heading">
+        <div class="youth-hero px-6 py-8 sm:px-10 sm:py-11 lg:px-14 lg:py-14">
+            <svg class="youth-flower youth-float right-5 top-5 sm:right-10 sm:top-8" viewBox="0 0 100 100" aria-hidden="true">
+                <g fill="currentColor">
+                    <circle cx="50" cy="21" r="15"/><circle cx="75" cy="36" r="15"/>
+                    <circle cx="75" cy="64" r="15"/><circle cx="50" cy="79" r="15"/>
+                    <circle cx="25" cy="64" r="15"/><circle cx="25" cy="36" r="15"/>
+                </g>
+                <circle cx="50" cy="50" r="12"/>
+            </svg>
+            <svg class="youth-flower left-1/2 bottom-4 hidden sm:block" viewBox="0 0 100 100" aria-hidden="true">
+                <g fill="currentColor">
+                    <circle cx="50" cy="21" r="15"/><circle cx="75" cy="36" r="15"/>
+                    <circle cx="75" cy="64" r="15"/><circle cx="50" cy="79" r="15"/>
+                    <circle cx="25" cy="64" r="15"/><circle cx="25" cy="36" r="15"/>
+                </g>
+                <circle cx="50" cy="50" r="12"/>
+            </svg>
+            <div class="relative grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/70 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.17em] text-fuchsia-800 shadow-sm dark:border-white/10 dark:bg-black/20 dark:text-pink-200">
+                        <span class="h-2 w-2 rounded-full bg-teal-500"></span>
+                        New York ↔ Cumilla • Community-powered
+                    </div>
+                    <h2 id="welcome-heading" class="mt-5 max-w-2xl font-serif text-4xl font-extrabold leading-[1.08] tracking-tight text-gray-950 sm:text-5xl lg:text-6xl dark:text-white">
+                        Big stories.<br>
+                        <span class="bg-gradient-to-r from-pink-600 via-violet-600 to-teal-600 bg-clip-text text-transparent dark:from-pink-300 dark:via-violet-300 dark:to-teal-200">Local roots. Your voice.</span>
+                    </h2>
+                    <p class="mt-5 max-w-xl text-sm leading-7 text-gray-700 sm:text-base dark:text-gray-300">
+                        A bright, people-first home for community news, youth culture, practical local guides, and ideas connecting Cumilla with the world.
+                    </p>
+                    <div class="mt-7 flex flex-wrap gap-3">
+                        <a href="#news-section" class="inline-flex items-center gap-2 rounded-full bg-gray-950 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-violet-900/15 transition hover:-translate-y-0.5 hover:bg-violet-700 dark:bg-white dark:text-gray-950 dark:hover:bg-violet-100">
+                            Explore the stories <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
+                        </a>
+                        <a href="#jhawtala-blogs" class="inline-flex items-center gap-2 rounded-full border border-violet-300 bg-white/70 px-5 py-3 text-sm font-bold text-violet-800 transition hover:-translate-y-0.5 hover:bg-white dark:border-violet-300/30 dark:bg-white/5 dark:text-violet-200 dark:hover:bg-white/10">
+                            Find your community <i data-lucide="users-round" class="h-4 w-4"></i>
+                        </a>
+                    </div>
+                    <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-gray-600 dark:text-gray-300">
+                        <span class="inline-flex items-center gap-1.5"><i data-lucide="sparkles" class="h-4 w-4 text-amber-500"></i> Made for curious minds</span>
+                        <span class="inline-flex items-center gap-1.5"><i data-lucide="heart" class="h-4 w-4 text-pink-500"></i> Rooted in community</span>
+                    </div>
+                </div>
+                <div class="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
+                    <div class="youth-photo-frame mx-auto aspect-[4/4.5] w-[82%] max-w-[330px]">
+                        <img src="assets/jaan.png" alt="A community member at a lively evening gathering" width="350" height="420" fetchpriority="high">
+                    </div>
+                    <div class="absolute -bottom-4 left-0 rounded-2xl border border-white/80 bg-white/90 px-4 py-3 shadow-xl backdrop-blur dark:border-white/10 dark:bg-gray-900/85">
+                        <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-pink-600 dark:text-pink-300">Stories start here</p>
+                        <p class="mt-0.5 text-sm font-bold text-gray-900 dark:text-white">One community. Many perspectives.</p>
+                    </div>
+                    <div class="absolute -right-1 top-8 rotate-6 rounded-xl bg-[#e8f26c] px-3 py-2 text-xs font-black text-gray-900 shadow-lg sm:right-2">Stay curious ✦</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Editorial Content -->
+    <main class="max-w-7xl mx-auto px-4 py-6 space-y-16">
+
+        <!-- SECTION 1: NEWS PORTAL GRID (Filterable) -->
+        <section id="news-section" aria-labelledby="news-heading">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+                <div>
+                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-editorial-accent dark:text-red-400 mb-1">
+                        <span class="w-2 h-2 rounded-full bg-editorial-accent dark:bg-red-500"></span>
+                        <span id="current-category-label">Top Stories • All Sections</span>
+                    </div>
+                    <h2 id="news-heading" class="font-serif text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
+                        Front Page Dispatch
+                    </h2>
+                </div>
+                <div class="relative w-full sm:w-64">
+                    <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" id="news-search" placeholder="Search headlines..." class="w-full pl-9 pr-4 py-2 rounded-lg text-sm bg-white dark:bg-editorial-darkCard border border-gray-300 dark:border-editorial-darkBorder focus:outline-none focus:ring-2 focus:ring-editorial-accent dark:focus:ring-red-500">
+                </div>
+            </div>
+
+            <!-- Featured Lead Story Container -->
+            <div id="featured-story-container" class="mb-8"></div>
+
+            <!-- Secondary News Cards Grid -->
+            <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- SECTION 2: INTERACTIVE AI SOLVENCY & CHATBOT HUBS -->
+        <section id="ai-solvency-hubs" class="pt-8 border-t-2 border-gray-300 dark:border-editorial-darkBorder">
+            <div class="max-w-3xl mb-8">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300 mb-2">
+                    <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Interactive Advisory Desks
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
+                    AI Solvency & Live Consultancy Hubs
+                </h2>
+                <p class="mt-2 text-sm sm:text-base text-gray-600 dark:text-gray-400">
+                    Connect directly with our four dedicated interactive AI desks for editorial navigation, aquaculture solvency, pharmacy organization, and clinical matron consultancy.
+                </p>
+            </div>
+
+            <!-- 2x2 Grid of Dedicated Chatbots -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <!-- CHATBOT 1: Talk With Pricila -->
+                <div id="talk-with-pricila" class="rounded-2xl bg-white dark:bg-editorial-darkCard border border-gray-200 dark:border-editorial-darkBorder shadow-lg flex flex-col overflow-hidden">
+                    <div class="p-4 bg-gradient-to-r from-red-900 to-editorial-ink text-white flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center font-serif font-bold text-lg border border-white/30">
+                                P
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base flex items-center gap-2">
+                                    Talk With Pricila
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                </h3>
+                                <p class="text-xs text-gray-200">Main News & General Assistant • New York & Cumilla</p>
+                            </div>
+                        </div>
+                        <button onclick="resetChat('pricila')" title="Clear Chat" class="p-2 rounded-lg hover:bg-white/10 transition text-gray-200 cursor-pointer">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div id="chat-messages-pricila" class="p-4 h-72 overflow-y-auto space-y-3 bg-gray-50/70 dark:bg-black/20 text-sm"></div>
+                    <!-- Quick Prompts -->
+                    <div class="px-3 py-2 bg-gray-100 dark:bg-gray-900/60 border-t border-gray-200 dark:border-editorial-darkBorder flex gap-1.5 overflow-x-auto no-scrollbar">
+                        <button onclick="sendQuickPrompt('pricila', 'Latest Bangladesh & Sports headlines')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-editorial-darkCard border border-gray-300 dark:border-gray-700 hover:border-red-500 whitespace-nowrap cursor-pointer">Latest Headlines</button>
+                        <button onclick="sendQuickPrompt('pricila', 'Hospital & local services list')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-editorial-darkCard border border-gray-300 dark:border-gray-700 hover:border-red-500 whitespace-nowrap cursor-pointer">Local Services</button>
+                        <button onclick="sendQuickPrompt('pricila', 'Tell me about Twoptjabs')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-editorial-darkCard border border-gray-300 dark:border-gray-700 hover:border-red-500 whitespace-nowrap cursor-pointer">About Twoptjabs</button>
+                    </div>
+                    <form onsubmit="handleChatSubmit(event, 'pricila')" class="p-3 bg-white dark:bg-editorial-darkCard border-t border-gray-200 dark:border-editorial-darkBorder flex gap-2">
+                        <input id="chat-input-pricila" type="text" placeholder="Ask Pricila about news, hospitals, or site sections..." class="flex-1 px-3.5 py-2 rounded-xl text-sm bg-gray-100 dark:bg-gray-800 border border-transparent focus:border-red-600 focus:outline-none">
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-editorial-accent hover:bg-red-800 text-white font-semibold text-sm flex items-center gap-1.5 transition cursor-pointer">
+                            <span>Send</span>
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- CHATBOT 2: AI Solvency Of Fisheries By Vanu Prashed -->
+                <div id="vanu-fisheries-ai" class="rounded-2xl bg-white dark:bg-editorial-darkCard border border-gray-200 dark:border-editorial-darkBorder shadow-lg flex flex-col overflow-hidden">
+                    <div class="p-4 bg-gradient-to-r from-teal-900 to-cyan-800 text-white flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center border border-white/30">
+                                <i data-lucide="fish" class="w-5 h-5 text-cyan-200"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base flex items-center gap-2">
+                                    AI Solvency Of Fisheries By Vanu Prashed
+                                </h3>
+                                <p class="text-xs text-cyan-100">Aquaculture, Pond Water Quality & Feed Ratio Advisor</p>
+                            </div>
+                        </div>
+                        <button onclick="resetChat('vanu')" title="Clear Chat" class="p-2 rounded-lg hover:bg-white/10 transition text-cyan-100 cursor-pointer">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div id="chat-messages-vanu" class="p-4 h-72 overflow-y-auto space-y-3 bg-cyan-50/30 dark:bg-black/20 text-sm"></div>
+                    <!-- Quick Prompts -->
+                    <div class="px-3 py-2 bg-gray-100 dark:bg-gray-900/60 border-t border-gray-200 dark:border-editorial-darkBorder flex gap-1.5 overflow-x-auto no-scrollbar">
+                        <button onclick="sendQuickPrompt('vanu', 'Optimal FCR feed ratio for Pangas & Tilapia')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-editorial-darkCard border border-gray-300 dark:border-gray-700 hover:border-teal-500 whitespace-nowrap cursor-pointer">Feed Ratio (FCR)</button>
+                        <button onclick="sendQuickPrompt('vanu', 'How to stabilize pond pH & dissolved oxygen?')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-editorial-darkCard border border-gray-300 dark:border-gray-700 hover:border-teal-500 whitespace-nowrap cursor-pointer">Pond pH & Oxygen</button>
+                        <button onclick="sendQuickPrompt('vanu', 'Calculate fisheries ROI & profit solvency')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-editorial-darkCard border border-gray-300 dark:border-gray-700 hover:border-teal-500 whitespace-nowrap cursor-pointer">ROI & Solvency</button>
+                    </div>
+                    <form onsubmit="handleChatSubmit(event, 'vanu')" class="p-3 bg-white dark:bg-editorial-darkCard border-t border-gray-200 dark:border-editorial-darkBorder flex gap-2">
+                        <input id="chat-input-vanu" type="text" placeholder="Ask Vanu Prashed AI about fish farming, feed, or pond solvency..." class="flex-1 px-3.5 py-2 rounded-xl text-sm bg-gray-100 dark:bg-gray-800 border border-transparent focus:border-teal-600 focus:outline-none">
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm flex items-center gap-1.5 transition cursor-pointer">
+                            <span>Consult</span>
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- CHATBOT 3: Payal Rani Das Medicine Solvency -->
+                <div id="payal-medicine-ai" class="rounded-2xl bg-white dark:bg-editorial-darkCard border border-gray-200 dark:border-editorial-darkBorder shadow-lg flex flex-col overflow-hidden">
+                    <div class="p-4 bg-gradient-to-r from-indigo-900 to-blue-800 text-white flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center border border-white/30">
+                                <i data-lucide="pill" class="w-5 h-5 text-blue-200"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base">
+                                    Payal Rani Das Medicine Solvency
+                                </h3>
+                                <p class="text-xs text-blue-100">Medication Info, Lab Test Prep & Pharmacy Solvency</p>
+                            </div>
+                        </div>
+                        <button onclick="resetChat('payal')" title="Clear Chat" class="p-2 rounded-lg hover:bg-white/10 transition text-blue-100 cursor-pointer">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <!-- Medical Disclaimer Banner -->
+                    <div class="px-3.5 py-1.5 bg-amber-50 dark:bg-amber-950/50 border-b border-amber-200 dark:border-amber-900/60 text-[11px] text-amber-900 dark:text-amber-300 flex items-center gap-1.5">
+                        <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0"></i>
+                        <span><strong>Medical Disclaimer:</strong> For informational & pharmacy organization only. Always consult a licensed physician before starting or altering medications.</span>
+                    </div>
+                    <div id="chat-messages-payal" class="p-4 h-64 overflow-y-auto space-y-3 bg-blue-50/30 dark:bg-black/20 text-sm"></div>
+                    <!-- Quick Prompts -->
+                    <div class="px-3 py-2 bg-gray-100 dark:bg-gray-900/60 border-t border-gray-200 dark:border-editorial-darkBorder flex gap-1.5 overflow-x-auto no-scrollbar">
+                        <button onclick="sendQuickPrompt('payal', 'How to organize daily prescription schedules?')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-editorial-darkCard border border-gray-300 dark:border-gray-700 hover:border-blue-500 whitespace-nowrap cursor-pointer">Prescription Schedule</button>
+                        <button onclick="sendQuickPrompt('payal', 'Fasting blood sugar & lipid profile lab prep')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-editorial-darkCard border border-gray-300 dark:border-gray-700 hover:border-blue-500 whitespace-nowrap cursor-pointer">Lab Test Prep</button>
+                        <button onclick="sendQuickPrompt('payal', 'Generic vs Branded medicine cost solvency')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-editorial-darkCard border border-gray-300 dark:border-gray-700 hover:border-blue-500 whitespace-nowrap cursor-pointer">Pharmacy Solvency</button>
+                    </div>
+                    <form onsubmit="handleChatSubmit(event, 'payal')" class="p-3 bg-white dark:bg-editorial-darkCard border-t border-gray-200 dark:border-editorial-darkBorder flex gap-2">
+                        <input id="chat-input-payal" type="text" placeholder="Ask about lab prep, generic medicines, or prescription tracking..." class="flex-1 px-3.5 py-2 rounded-xl text-sm bg-gray-100 dark:bg-gray-800 border border-transparent focus:border-blue-600 focus:outline-none">
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm flex items-center gap-1.5 transition cursor-pointer">
+                            <span>Ask</span>
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- CHATBOT 4: Juli Rani Das Matron Consultancy -->
+                <div id="juli-matron-ai" class="rounded-2xl bg-white dark:bg-editorial-darkCard border border-gray-200 dark:border-editorial-darkBorder shadow-lg flex flex-col overflow-hidden">
+                    <div class="p-4 bg-gradient-to-r from-rose-900 to-pink-800 text-white flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center border border-white/30">
+                                <i data-lucide="stethoscope" class="w-5 h-5 text-pink-200"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base">
+                                    Juli Rani Das Matron Consultancy
+                                </h3>
+                                <p class="text-xs text-pink-100">Nursing Care, Hospital Ward Guidance & Maternal Support</p>
+                            </div>
+                        </div>
+                        <button onclick="resetChat('juli')" title="Clear Chat" class="p-2 rounded-lg hover:bg-white/10 transition text-pink-100 cursor-pointer">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div id="chat-messages-juli" class="p-4 h-72 overflow-y-auto space-y-3 bg-rose-50/30 dark:bg-black/20 text-sm"></div>
+                    <!-- Quick Prompts -->
+                    <div class="px-3 py-2 bg-gray-100 dark:bg-gray-900/60 border-t border-gray-200 dark:border-editorial-darkBorder flex gap-1.5 overflow-x-auto no-scrollbar">
+                        <button onclick="sendQuickPrompt('juli', 'Hospital admission checklist for Comilla Sadar')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-editorial-darkCard border border-gray-300 dark:border-gray-700 hover:border-rose-500 whitespace-nowrap cursor-pointer">Ward Admission Checklist</button>
+                        <button onclick="sendQuickPrompt('juli', 'Post-operative home nursing & wound care')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-editorial-darkCard border border-gray-300 dark:border-gray-700 hover:border-rose-500 whitespace-nowrap cursor-pointer">Post-Op Home Care</button>
+                        <button onclick="sendQuickPrompt('juli', 'Maternal & newborn care guidance')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-editorial-darkCard border border-gray-300 dark:border-gray-700 hover:border-rose-500 whitespace-nowrap cursor-pointer">Maternal Care</button>
+                    </div>
+                    <form onsubmit="handleChatSubmit(event, 'juli')" class="p-3 bg-white dark:bg-editorial-darkCard border-t border-gray-200 dark:border-editorial-darkBorder flex gap-2">
+                        <input id="chat-input-juli" type="text" placeholder="Ask Matron Juli Rani Das about patient care, wards, or nursing..." class="flex-1 px-3.5 py-2 rounded-xl text-sm bg-gray-100 dark:bg-gray-800 border border-transparent focus:border-rose-600 focus:outline-none">
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-semibold text-sm flex items-center gap-1.5 transition cursor-pointer">
+                            <span>Consult</span>
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: JHAWTALA BACHELOR HOMES & SOLUTIONS BLOGS + SHAMMI PRASAD DONATION BOX -->
+        <section class="pt-8 border-t-2 border-gray-300 dark:border-editorial-darkBorder grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Left 8 Columns: Jhawtala Bachelor Homes & Solutions -->
+            <div id="jhawtala-blogs" class="lg:col-span-8 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-700 dark:text-amber-400">
+                            <i data-lucide="home" class="w-3.5 h-3.5"></i> Cumilla Living & Housing Desk
+                        </span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mt-1">
+                            Jhawtala Bachelor Homes & Solutions
+                        </h2>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                            Practical housing guides, transparent mess meal-rate calculators, Wi-Fi/utility sharing tips, and verified bachelor accommodation notes in Jhawtala, Cumilla.
+                        </p>
+                    </div>
+                    <button id="toggle-blog-form-btn" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-2 transition cursor-pointer">
+                        <i data-lucide="pen-square" class="w-4 h-4"></i>
+                        <span>Post a Tip / Blog</span>
+                    </button>
+                </div>
+
+                <!-- Interactive 'Post a Tip/Blog' Form (Collapsible) -->
+                <div id="new-blog-form-container" class="hidden rounded-2xl bg-amber-50/70 dark:bg-editorial-darkCard border border-amber-300 dark:border-amber-800/60 p-5 shadow-md">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-base text-gray-900 dark:text-white flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
+                            Submit a Jhawtala Living Guide or Housing Tip
+                        </h3>
+                        <button type="button" onclick="toggleBlogForm()" class="text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 cursor-pointer">
+                            <i data-lucide="x" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <form id="jhawtala-blog-form" class="space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold mb-1 text-gray-700 dark:text-gray-300">Guide Title *</label>
+                                <input type="text" id="blog-title-input" required placeholder="e.g., Best Broadband & IPS Setup for Jhawtala Road 3" class="w-full px-3.5 py-2 rounded-lg text-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1 text-gray-700 dark:text-gray-300">Category Tag *</label>
+                                <select id="blog-tag-input" class="w-full px-3.5 py-2 rounded-lg text-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                    <option value="Housing & Rent">Housing & Rent</option>
+                                    <option value="Mess Management">Mess Management</option>
+                                    <option value="Utilities & Wi-Fi">Utilities & Wi-Fi</option>
+                                    <option value="Local Security">Local Security</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1 text-gray-700 dark:text-gray-300">Author Name *</label>
+                            <input type="text" id="blog-author-input" required placeholder="Your name (e.g., Tanvir Ahmed, Jhawtala Block B)" class="w-full px-3.5 py-2 rounded-lg text-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold mb-1 text-gray-700 dark:text-gray-300">Solution / Article Content *</label>
+                            <textarea id="blog-content-input" rows="3" required placeholder="Share actionable advice on rent negotiation, meal charts, water filters, or landlord agreements..." class="w-full px-3.5 py-2 rounded-lg text-sm bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                        </div>
+                        <div class="flex justify-end gap-2">
+                            <button type="button" onclick="toggleBlogForm()" class="px-4 py-2 rounded-lg text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800 cursor-pointer">Cancel</button>
+                            <button type="submit" class="px-5 py-2 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white shadow cursor-pointer">Publish Guide</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Expandable Blog Cards List -->
+                <div id="jhawtala-blogs-list" class="space-y-4">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Right 4 Columns: Shammi Prasad Fund Of Education (Donation Box) -->
+            <aside id="donation-section" class="lg:col-span-4 sticky top-20">
+                <div class="rounded-2xl bg-white dark:bg-editorial-darkCard border-2 border-editorial-accent/30 dark:border-red-900/60 shadow-xl overflow-hidden">
+                    <div class="p-5 bg-gradient-to-br from-editorial-accent via-red-800 to-amber-900 text-white">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-bold uppercase tracking-wider">
+                                Verified Philanthropy
+                            </span>
+                            <i data-lucide="graduation-cap" class="w-6 h-6 text-amber-300"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold leading-snug">
+                            Shammi Prasad Fund Of Education
+                        </h3>
+                        <p class="text-xs text-red-100 mt-1.5 leading-relaxed">
+                            Empowering underprivileged students in Cumilla and rural Bangladesh with scholarships, textbooks, and digital learning kits.
+                        </p>
+                    </div>
+
+                    <div class="p-5 space-y-5">
+                        <!-- Live Progress Bar -->
+                        <div class="space-y-2">
+                            <div class="flex items-baseline justify-between text-xs">
+                                <span class="font-bold text-gray-900 dark:text-white text-sm">
+                                    Raised: <span id="fund-raised-display" class="text-editorial-accent dark:text-red-400">৳3,42,500</span>
+                                </span>
+                                <span class="text-gray-500 dark:text-gray-400">Goal: ৳5,00,000</span>
+                            </div>
+                            <div class="w-full h-3 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden">
+                                <div id="fund-progress-bar" class="h-full bg-gradient-to-r from-editorial-accent to-amber-500 rounded-full transition-all duration-700" style="width: 68.5%;"></div>
+                            </div>
+                            <div class="flex justify-between text-[11px] text-gray-500 dark:text-gray-400">
+                                <span id="fund-percent-display">68.5% Funded</span>
+                                <span id="fund-donors-count">148 Supporters</span>
+                            </div>
+                        </div>
+
+                        <!-- Preset Amount Buttons -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-2">
+                                Select Contribution (BDT)
+                            </label>
+                            <div class="grid grid-cols-2 gap-2" id="donation-presets">
+                                <button type="button" data-amount="500" class="preset-amt-btn py-2.5 px-3 rounded-xl border border-gray-300 dark:border-gray-700 text-sm font-bold hover:border-editorial-accent transition cursor-pointer">
+                                    ৳500
+                                </button>
+                                <button type="button" data-amount="1000" class="preset-amt-btn active py-2.5 px-3 rounded-xl border-2 border-editorial-accent bg-red-50 dark:bg-red-950/40 text-editorial-accent dark:text-red-300 text-sm font-bold transition cursor-pointer">
+                                    ৳1,000
+                                </button>
+                                <button type="button" data-amount="2500" class="preset-amt-btn py-2.5 px-3 rounded-xl border border-gray-300 dark:border-gray-700 text-sm font-bold hover:border-editorial-accent transition cursor-pointer">
+                                    ৳2,500
+                                </button>
+                                <button type="button" data-amount="5000" class="preset-amt-btn py-2.5 px-3 rounded-xl border border-gray-300 dark:border-gray-700 text-sm font-bold hover:border-editorial-accent transition cursor-pointer">
+                                    ৳5,000
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Custom Amount & Donor Details Form -->
+                        <form id="donation-form" class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">Custom Amount (৳)</label>
+                                <input type="number" id="donation-amount-input" value="1000" min="50" required class="w-full px-3.5 py-2 rounded-xl text-sm font-bold bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-editorial-accent">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">Donor Name</label>
+                                <input type="text" id="donor-name-input" placeholder="e.g., Dr. Mahbub Alam (or Anonymous)" class="w-full px-3.5 py-2 rounded-xl text-sm bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-editorial-accent">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">Dedication / Note (Optional)</label>
+                                <input type="text" id="donor-message-input" placeholder="Best wishes for the students..." class="w-full px-3.5 py-2 rounded-xl text-sm bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-editorial-accent">
+                            </div>
+                            <button type="submit" class="w-full py-3 px-4 rounded-xl bg-editorial-accent hover:bg-red-800 text-white font-bold text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                                <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+                                <span>Contribute & Generate Receipt</span>
+                            </button>
+                        </form>
+
+                        <!-- Recent Donors Ticker -->
+                        <div class="pt-3 border-t border-gray-200 dark:border-gray-800">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Recent Contributions</p>
+                            <div id="recent-donors-list" class="space-y-1.5 text-xs text-gray-700 dark:text-gray-300">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <!-- SECTION 4: TWOPTJABS CREATIVE COLLECTIVE & SIMRAN PODCAST SESSIONS -->
+        <section id="twoptjabs-section" class="pt-10 border-t-2 border-gray-300 dark:border-editorial-darkBorder">
+            <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-gray-900 to-black text-white p-6 sm:p-10 shadow-2xl border border-gray-800">
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-gray-800">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-bold uppercase tracking-widest mb-3">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Digital Media & Creative Collective
+                        </div>
+                        <h2 class="font-serif text-3xl sm:text-5xl font-extrabold tracking-tight">
+                            Twoptjabs <span class="text-amber-400 italic font-normal">Studio & Friends</span>
+                        </h2>
+                        <p class="mt-2 text-sm sm:text-base text-gray-400 max-w-2xl">
+                            Powered by Digital Marketive Solvency by Neropama Prasad — bringing together voices, entrepreneurship, storytelling, and the flagship <strong class="text-white">Simran Podcast Sessions</strong>.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs text-gray-400 bg-white/5 px-4 py-2.5 rounded-xl border border-white/10">
+                        <i data-lucide="headphones" class="w-4 h-4 text-amber-400"></i>
+                        <span>Interactive Studio Audio Engine Active</span>
+                    </div>
+                </div>
+
+                <!-- Main Grid: Simran Podcast Player + Friends Collective -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
+
+                    <!-- Left 7 Cols: Simran Podcast Sessions Interactive Audio Player -->
+                    <div class="lg:col-span-7 bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-6">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="text-xs font-bold uppercase tracking-widest text-amber-400 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                                    Simran Podcast Sessions
+                                </span>
+                                <span id="podcast-ep-badge" class="text-xs font-mono text-gray-400 bg-black/40 px-2.5 py-1 rounded-md">EPISODE 01</span>
+                            </div>
+
+                            <!-- Now Playing Card -->
+                            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 bg-black/40 p-4 rounded-2xl border border-white/10">
+                                <!-- Album Art / Visualizer -->
+                                <div id="podcast-visualizer" class="paused w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-amber-500 via-red-600 to-purple-800 flex items-end justify-center gap-1.5 p-4 shrink-0 shadow-lg">
+                                    <span class="eq-bar w-1.5 bg-white rounded-full"></span>
+                                    <span class="eq-bar w-1.5 bg-white rounded-full"></span>
+                                    <span class="eq-bar w-1.5 bg-white rounded-full"></span>
+                                    <span class="eq-bar w-1.5 bg-white rounded-full"></span>
+                                    <span class="eq-bar w-1.5 bg-white rounded-full"></span>
+                                </div>
+                                <div class="w-full sm:w-auto flex-1 min-w-0">
+                                    <h3 id="podcast-current-title" class="font-serif text-xl sm:text-2xl font-bold text-white truncate">
+                                        Building Digital Solvency from Cumilla to NY
+                                    </h3>
+                                    <p id="podcast-current-guests" class="text-xs sm:text-sm text-amber-300 mt-1">
+                                        Host: Simran • Guests: Asad & Hani
+                                    </p>
+                                    <p id="podcast-current-desc" class="text-xs text-gray-400 mt-2 line-clamp-2">
+                                        An unfiltered conversation on youth startups, digital marketing solvency, and bridging local talent with global audiences.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Scrubber & Transport Controls -->
+                            <div class="mt-5 space-y-2">
+                                <div class="flex items-center justify-between text-xs font-mono text-gray-400">
+                                    <span id="podcast-time-current">00:00</span>
+                                    <span id="podcast-time-total">18:45</span>
+                                </div>
+                                <input type="range" id="podcast-seek-bar" min="0" max="100" value="0" class="w-full accent-amber-500 h-1.5 bg-gray-700 rounded-lg cursor-pointer">
+                                <div class="flex items-center justify-center gap-4 pt-2">
+                                    <button onclick="prevEpisode()" title="Previous Episode" class="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
+                                        <i data-lucide="skip-back" class="w-5 h-5"></i>
+                                    </button>
+                                    <button id="podcast-play-btn" onclick="togglePodcastPlay()" class="px-6 py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-sm flex items-center gap-2 shadow-lg transition cursor-pointer">
+                                        <i id="podcast-play-icon" data-lucide="play" class="w-5 h-5 fill-current"></i>
+                                        <span id="podcast-play-label">Play Session</span>
+                                    </button>
+                                    <button onclick="nextEpisode()" title="Next Episode" class="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
+                                        <i data-lucide="skip-forward" class="w-5 h-5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Episode Playlist -->
+                        <div class="space-y-2 pt-3 border-t border-white/10">
+                            <p class="text-xs font-bold uppercase tracking-wider text-gray-400">Select Podcast Session</p>
+                            <div id="podcast-episode-list" class="space-y-2">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right 5 Cols: Featured Friends & Creative Collaborators -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-white mb-1">
+                                The Twoptjabs Circle
+                            </h3>
+                            <p class="text-xs text-gray-400 mb-4">
+                                Featuring our core friends, creative producers, and regular voices on Simran Podcast Sessions.
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3" id="friends-grid">
+                                <!-- Asad, Hani, Razzak, Manik, Sabby + Simran populated via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Neropama Prasad Digital Marketive Solvency Banner -->
+                        <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-500/20 to-red-600/20 border border-amber-500/30">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Creative Strategy & Growth</span>
+                                    <h4 class="font-bold text-sm text-white mt-0.5">Digital Marketive Solvency By Neropama Prasad</h4>
+                                    <p class="text-xs text-gray-300 mt-1">Official brand & campaign partner for Twoptjabs Collective.</p>
+                                </div>
+                                <button onclick="openServiceModal('Digital Marketive Solvency By Neropama Prasad (Twoptjabs)')" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-xs shrink-0 transition cursor-pointer">
+                                    Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Editorial Footer -->
+    <footer class="mt-16 bg-editorial-ink text-gray-300 dark:bg-black border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="md:col-span-2 space-y-3">
+                <h2 class="font-serif text-3xl font-extrabold text-white">
+                    Pricila <span class="text-red-500 italic">NewYork</span>
+                </h2>
+                <p class="text-sm text-gray-400 max-w-md leading-relaxed">
+                    Bridging international journalism, healthcare & aquaculture AI solvency, Jhawtala community living solutions, and the Twoptjabs creative collective.
+                </p>
+                <div class="pt-2 flex flex-wrap gap-2 text-xs text-gray-400">
+                    <span class="px-2.5 py-1 rounded bg-white/5 border border-white/10">New York Bureau</span>
+                    <span class="px-2.5 py-1 rounded bg-white/5 border border-white/10">Cumilla Sadar & Jhawtala Desk</span>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-3">Editorial Sections</h3>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#news-section" onclick="filterNewsByCategory('Sports')" class="hover:text-white transition">Sports Desk</a></li>
+                    <li><a href="#news-section" onclick="filterNewsByCategory('Medicine')" class="hover:text-white transition">Medicine & Health</a></li>
+                    <li><a href="#news-section" onclick="filterNewsByCategory('International')" class="hover:text-white transition">International Affairs</a></li>
+                    <li><a href="#news-section" onclick="filterNewsByCategory('Bangladesh News')" class="hover:text-white transition">Bangladesh News</a></li>
+                    <li><a href="#jhawtala-blogs" class="hover:text-white transition">Jhawtala Bachelor Homes</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-3">AI Desks & Philanthropy</h3>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#talk-with-pricila" class="hover:text-white transition">Talk With Pricila</a></li>
+                    <li><a href="#vanu-fisheries-ai" class="hover:text-white transition">Vanu Prashed Fisheries AI</a></li>
+                    <li><a href="#payal-medicine-ai" class="hover:text-white transition">Payal Rani Das Medicine AI</a></li>
+                    <li><a href="#juli-matron-ai" class="hover:text-white transition">Juli Rani Das Matron Desk</a></li>
+                    <li><a href="#donation-section" class="hover:text-amber-400 text-amber-400/90 transition">Shammi Prasad Education Fund</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 py-5 px-4 text-center text-xs text-gray-500">
+            © 2026 Pricila NewYork & Twoptjabs Collective. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- MODAL 1: Full News Article Reader Modal -->
+    <div id="article-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-editorial-darkCard border border-gray-200 dark:border-editorial-darkBorder rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="sticky top-0 bg-white/95 dark:bg-editorial-darkCard/95 backdrop-blur px-6 py-4 border-b border-gray-200 dark:border-editorial-darkBorder flex items-center justify-between">
+                <span id="modal-article-category" class="px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300">Category</span>
+                <button onclick="closeArticleModal()" class="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <h2 id="modal-article-title" class="font-serif text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white leading-tight"></h2>
+                <div class="flex flex-wrap items-center gap-3 text-xs text-gray-500 dark:text-gray-400 pb-3 border-b border-gray-200 dark:border-gray-800">
+                    <span id="modal-article-author" class="font-semibold text-gray-800 dark:text-gray-200"></span>
+                    <span>•</span>
+                    <span id="modal-article-time"></span>
+                    <span>•</span>
+                    <span id="modal-article-location"></span>
+                </div>
+                <div id="modal-article-banner" class="w-full h-48 sm:h-56 rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-800"></div>
+                <div id="modal-article-body" class="space-y-4 text-sm sm:text-base text-gray-700 dark:text-gray-300 leading-relaxed"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Community & Local Service Detail Modal -->
+    <div id="service-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-editorial-darkCard border border-gray-200 dark:border-editorial-darkBorder rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="p-5 bg-gradient-to-r from-amber-700 to-editorial-ink text-white flex items-center justify-between">
+                <div>
+                    <span id="service-modal-badge" class="text-[10px] font-bold uppercase tracking-widest bg-white/20 px-2 py-0.5 rounded">Verified Service</span>
+                    <h3 id="service-modal-name" class="font-serif text-xl sm:text-2xl font-bold mt-1">Service Name</h3>
+                </div>
+                <button onclick="closeServiceModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 text-sm">
+                <p id="service-modal-desc" class="text-gray-700 dark:text-gray-300 leading-relaxed"></p>
+                <div class="bg-gray-50 dark:bg-gray-900/60 rounded-xl p-4 space-y-2.5 border border-gray-200 dark:border-gray-800">
+                    <div class="flex items-start gap-2.5">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                        <div>
+                            <span class="font-semibold text-gray-900 dark:text-white block text-xs">Location / Desk</span>
+                            <span id="service-modal-location" class="text-gray-600 dark:text-gray-400 text-xs"></span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <i data-lucide="clock" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                        <div>
+                            <span class="font-semibold text-gray-900 dark:text-white block text-xs">Operating Hours</span>
+                            <span id="service-modal-hours" class="text-gray-600 dark:text-gray-400 text-xs"></span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <div>
+                            <span class="font-semibold text-gray-900 dark:text-white block text-xs">Key Facilities & Offerings</span>
+                            <span id="service-modal-features" class="text-gray-600 dark:text-gray-400 text-xs"></span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Interactive Quick Inquiry / Booking Confirmation inside Service Modal -->
+                <div id="service-booking-feedback" class="hidden p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-medium"></div>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button onclick="closeServiceModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer">Close</button>
+                    <button id="service-action-btn" onclick="triggerServiceInquiry()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow cursor-pointer">
+                        Request Priority Token / Info
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Instant Donation Receipt Modal -->
+    <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-editorial-darkCard border border-gray-200 dark:border-editorial-darkBorder rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+            <div class="p-6 bg-emerald-700 text-white text-center">
+                <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="check" class="w-7 h-7 text-white"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold">Contribution Confirmed</h3>
+                <p class="text-xs text-emerald-100 mt-1">Shammi Prasad Fund Of Education</p>
+            </div>
+            <div class="p-6 space-y-4 text-sm">
+                <div class="border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-xl p-4 space-y-2.5 bg-gray-50 dark:bg-gray-900/50">
+                    <div class="flex justify-between text-xs">
+                        <span class="text-gray-500">Receipt ID:</span>
+                        <span id="receipt-id" class="font-mono font-bold text-gray-900 dark:text-white">SPF-2026-8841</span>
+                    </div>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-gray-500">Donor Name:</span>
+                        <span id="receipt-donor" class="font-semibold text-gray-900 dark:text-white"></span>
+                    </div>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-gray-500">Amount Contributed:</span>
+                        <span id="receipt-amount" class="font-bold text-emerald-600 dark:text-emerald-400 text-base"></span>
+                    </div>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-gray-500">Date & Time:</span>
+                        <span id="receipt-date" class="text-gray-700 dark:text-gray-300"></span>
+                    </div>
+                    <div id="receipt-note-row" class="pt-2 border-t border-gray-200 dark:border-gray-800 text-xs">
+                        <span class="text-gray-500 block">Message:</span>
+                        <span id="receipt-note" class="italic text-gray-700 dark:text-gray-300"></span>
+                    </div>
+                </div>
+                <button onclick="closeReceiptModal()" class="w-full py-2.5 rounded-xl bg-editorial-ink dark:bg-white text-white dark:text-editorial-ink font-bold text-xs uppercase tracking-wider cursor-pointer">
+                    Done & Return to Portal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // ==========================================
+        // 1. DATA REPOSITORIES
+        // ==========================================
+
+        const LOCAL_SERVICES = [
+            {
+                name: "Midtown Eye Hospital",
+                category: "Healthcare & Ophthalmology",
+                location: "Midtown Medical Complex, Cumilla & NY Partner Desk",
+                hours: "Daily: 8:00 AM – 10:00 PM (24/7 Emergency Eye Trauma)",
+                features: "Phaco Cataract Surgery, Retina Clinic, Glaucoma Screening, Pediatric Ophthalmology & Optical Dispensary.",
+                desc: "Comprehensive ophthalmic care facility providing advanced diagnostic imaging, laser vision correction, and subsidized community cataract camps."
+            },
+            {
+                name: "Comilla Sadar Hospital",
+                category: "Public General Healthcare",
+                location: "Hospital Road, Kandirpar, Cumilla",
+                hours: "24 Hours Emergency & Inpatient Wards • OPD: 8:30 AM – 2:30 PM",
+                features: "General Medicine, Maternal & Child Ward, Surgical Units, Pathology Lab, Vaccination Center & Ambulance Dispatch.",
+                desc: "The primary district referral hospital serving Cumilla residents with round-the-clock emergency response, specialist outpatient consultations, and public health programs."
+            },
+            {
+                name: "Liton Tea Store",
+                category: "Refreshments & Community Hub",
+                location: "Jhawtala Main Mor, Cumilla",
+                hours: "Daily: 6:00 AM – 11:30 PM",
+                features: "Sylheti Seven-Layer & Malai Tea, Freshly Baked Biscuits, Morning Newspaper Reading Corner, Evening Adda Spot.",
+                desc: "A beloved neighborhood tea house where journalists, students, and local residents gather over steaming cups of aromatic Sylheti tea and morning headlines."
+            },
+            {
+                name: "Mehedi Varieties Store",
+                category: "Daily Essentials & General Retail",
+                location: "Station Road / Jhawtala Link, Cumilla",
+                hours: "Daily: 8:00 AM – 10:30 PM",
+                features: "Household Groceries, Stationery, Mobile Recharge, Toiletries & Student Mess Bulk Supplies.",
+                desc: "One-stop neighborhood varieties store trusted by local families and bachelor messes for fair pricing, fresh stock, and quick home delivery."
+            },
+            {
+                name: "Taspi Departmental Store",
+                category: "Modern Superstore & Groceries",
+                location: "Central Avenue, Cumilla",
+                hours: "Daily: 9:00 AM – 10:30 PM",
+                features: "Organic Produce, Dairy & Frozen Foods, Imported Snacks, Baby Care, Kitchen Essentials & Digital POS Billing.",
+                desc: "Clean, organized departmental shopping experience offering quality-checked pantry staples, fresh dairy, and monthly family grocery packages."
+            },
+            {
+                name: "Sharda Salon",
+                category: "Grooming & Wellness Studio",
+                location: "Kandirpar Commercial Lane, Cumilla",
+                hours: "Tue – Sun: 9:30 AM – 9:30 PM",
+                features: "Precision Haircuts, Herbal Facial & Skin Care, Grooming Packages, Hygienic Sterilized Tools.",
+                desc: "Modern grooming and personal care salon known for skilled stylists, relaxing ambience, and affordable packages for students and professionals."
+            },
+            {
+                name: "Comilla Sattar Khan Online Services",
+                category: "Digital E-Governance & IT Center",
+                location: "Sattar Khan Complex, Cumilla",
+                hours: "Sat – Thu: 9:00 AM – 8:00 PM",
+                features: "NID & Passport Application Assistance, University Admission Forms, Utility Bill Pay, Printing, Scanning & Visa Slot Support.",
+                desc: "Reliable digital service center simplifying online government forms, academic applications, air ticketing, and high-speed document processing."
+            },
+            {
+                name: "Mishti Mela Store Facilities",
+                category: "Traditional Sweets & Confectionery",
+                location: "Manoharpur & Jhawtala Outlet, Cumilla",
+                hours: "Daily: 7:30 AM – 11:00 PM",
+                features: "Authentic Cumilla Rasmalai, Roshogolla, Mishti Doi, Festival Gift Boxes & Hygienic Party Catering.",
+                desc: "Celebrating Cumilla's legendary sweet-making heritage with fresh daily batches of authentic Rasmalai, chhana sweets, and festive gift hampers."
+            },
+            {
+                name: "Digital Marketive Solvency By Neropama Prasad (Twoptjabs)",
+                category: "Digital Marketing & Brand Strategy",
+                location: "Twoptjabs Digital Studio • Remote & Cumilla/NY",
+                hours: "Mon – Sat: 10:00 AM – 8:00 PM",
+                features: "ROI-Focused Social Media Campaigns, SEO & Content Strategy, Podcast Monetization, Local Business Branding & Analytics.",
+                desc: "Led by Neropama Prasad under the Twoptjabs banner, helping local enterprises, healthcare clinics, and creators achieve sustainable digital growth and financial solvency."
+            }
+        ];
+
+        const NEWS_ARTICLES = [
+            {
+                id: 1,
+                category: "International",
+                featured: true,
+                title: "Transatlantic Health & Tech Summit in New York Highlights AI Solvency for Emerging Economies",
+                excerpt: "Global policy leaders and regional innovators gathered in Midtown Manhattan to unveil open-access AI frameworks supporting rural clinics, sustainable aquaculture, and community journalism.",
+                author: "Pricila Desk • New York",
+                time: "42 mins ago",
+                location: "New York, NY",
+                gradient: "from-slate-800 via-red-900 to-stone-900",
+                icon: "globe",
+                content: [
+                    "NEW YORK — Delegates at the annual Transatlantic Health & Tech Forum emphasized how localized artificial intelligence tools are transforming small-scale economies from South Asia to North America.",
+                    "Speaking during the keynote panel, independent newsroom technologists showcased how integrated advisory portals—combining verified local directory access with domain-specific AI assistants—reduce administrative bottlenecks in community hospitals and agricultural cooperatives.",
+                    "The initiative also announced new scholarship endowments aimed at bridging digital literacy gaps for students in secondary cities."
+                ]
+            },
+            {
+                id: 2,
+                category: "Bangladesh News",
+                featured: false,
+                title: "Cumilla Infrastructure & Digital Healthcare Network Sees Record Citizen Adoption in 2026",
+                excerpt: "From upgraded outpatient triage at Comilla Sadar Hospital to neighborhood digital service centers, residents experience faster public utility access.",
+                author: "Tanvir Rahman • Cumilla Bureau",
+                time: "2 hours ago",
+                location: "Cumilla, Bangladesh",
+                gradient: "from-emerald-900 to-teal-950",
+                icon: "landmark",
+                content: [
+                    "CUMILLA — Civic modernization initiatives across Kandirpar, Jhawtala, and Manoharpur have streamlined how residents access both healthcare and digital documentation.",
+                    "Local clinics including Midtown Eye Hospital have partnered with community awareness desks to offer early vision screening, while e-service hubs like Comilla Sattar Khan Online Services report a 40% drop in application processing times.",
+                    "Urban planners note that improved student and bachelor housing standards in Jhawtala are also contributing to the city's growing educational appeal."
+                ]
+            },
+            {
+                id: 3,
+                category: "Medicine",
+                featured: false,
+                title: "Preventive Ophthalmology & Structured Nursing Follow-Ups Cut Post-Op Readmissions by 32%",
+                excerpt: "Clinical matrons and pharmacy coordinators stress that clear medication schedules and routine eye screenings dramatically improve long-term patient outcomes.",
+                author: "Dr. S. Chakraborty • Medical Desk",
+                time: "3 hours ago",
+                location: "New York & Cumilla",
+                gradient: "from-blue-900 to-indigo-950",
+                icon: "heart-pulse",
+                content: [
+                    "MEDICAL DESK — A multi-center observational review highlights that patient recovery depends heavily on what happens after hospital discharge.",
+                    "Structured matron consultancy—guiding families on wound hygiene, vital sign monitoring, and maternal nutrition—paired with transparent pharmacy solvency planning ensures patients complete their prescribed courses without financial shock.",
+                    "Ophthalmologists at Midtown Eye Hospital also remind adults over 40 to schedule annual retinal and intraocular pressure checks."
+                ]
+            },
+            {
+                id: 4,
+                category: "Sports",
+                featured: false,
+                title: "Bangladesh Tigers Unveil High-Performance Pace Academy Ahead of Winter Test Series",
+                excerpt: "Young fast bowlers from Chittagong and Cumilla divisions join intensive biomechanics camp as selectors prioritize red-ball fitness.",
+                author: "Rafiul Islam • Sports Desk",
+                time: "4 hours ago",
+                location: "Dhaka & Cumilla",
+                gradient: "from-amber-800 to-red-950",
+                icon: "trophy",
+                content: [
+                    "DHAKA — The Bangladesh Cricket Board's high-performance unit has launched a specialized winter pace-bowling camp featuring emerging talent from Cumilla and neighboring districts.",
+                    "Coaches are utilizing wearable workload trackers and video biomechanics to build sustained speed across five-day Test matches.",
+                    "Meanwhile, local club tournaments in Cumilla Stadium have drawn packed weekend crowds, energizing grassroots sports culture."
+                ]
+            },
+            {
+                id: 5,
+                category: "Bangladesh News",
+                featured: false,
+                title: "Smart Aquaculture & Feed Ratio Optimization Boosts Pond Profitability Across Cumilla Belt",
+                excerpt: "Fisheries entrepreneurs adopt precision FCR calculations and dissolved oxygen monitoring to safeguard yields against seasonal temperature shifts.",
+                author: "Agronomy & Fisheries Correspondent",
+                time: "5 hours ago",
+                location: "Cumilla, Bangladesh",
+                gradient: "from-cyan-900 to-slate-900",
+                icon: "waves",
+                content: [
+                    "CUMILLA — Commercial fish farmers cultivating Rui, Catla, Tilapia, and Pangas are increasingly turning to data-backed feed management to protect profit margins.",
+                    "By balancing protein ratios and monitoring pond pH levels before dawn, hatcheries have reduced feed waste by nearly 18% this season.",
+                    "Advisory initiatives like the AI Solvency of Fisheries desk continue to assist farmers with instant break-even and stocking density calculations."
+                ]
+            },
+            {
+                id: 6,
+                category: "Sports",
+                featured: false,
+                title: "New York Marathon & Global Athletics Federation Announce Expanded Youth Qualifier Slots",
+                excerpt: "International distance runners prepare for spring qualifiers as new community running clubs gain momentum worldwide.",
+                author: "Elena Vance • NY Sports",
+                time: "6 hours ago",
+                location: "New York, NY",
+                gradient: "from-purple-900 to-slate-900",
+                icon: "medal",
+                content: [
+                    "NEW YORK — Organizers of the New York City Marathon have confirmed expanded entry pathways for international under-23 endurance athletes.",
+                    "Sports physiotherapists emphasize gradual mileage progression, hydration electrolyte balance, and recovery sleep cycles for amateur and elite runners alike."
+                ]
+            },
+            {
+                id: 7,
+                category: "Medicine",
+                featured: false,
+                title: "Understanding Generic Bioequivalence: How Smart Pharmacy Solvency Saves Families 45% Annually",
+                excerpt: "Pharmacists explain how verifying active pharmaceutical ingredients helps households manage chronic care budgets safely.",
+                author: "Health Economics Desk",
+                time: "7 hours ago",
+                location: "New York & Dhaka",
+                gradient: "from-rose-900 to-slate-900",
+                icon: "pill",
+                content: [
+                    "HEALTH DESK — Rising healthcare costs have prompted families to look closer at prescription budgeting without compromising therapeutic efficacy.",
+                    "Licensed pharmacists note that approved generic formulations contain identical active ingredients and bioequivalence standards as flagship brands, offering substantial savings for long-term hypertension and diabetes management."
+                ]
+            }
+        ];
+
+        const INITIAL_JHAWTALA_BLOGS = [
+            {
+                id: 101,
+                title: "Complete Guide to Mess Meal-Rate Management & Grocery Budgeting in Jhawtala",
+                tag: "Mess Management",
+                author: "Sajidul Karim • Jhawtala Road 2",
+                date: "Dec 3, 2026",
+                summary: "How a 6-member student and bachelor mess kept monthly meal rates under ৳2,650 without compromising protein quality.",
+                fullText: "Managing a bachelor mess in Jhawtala requires transparent accounting. By purchasing dry staples (rice, lentils, oil, spices) in bulk at the start of the month from Mehedi Varieties Store or Taspi Departmental Store, and rotating fresh bazaar duties every 3 days, our 6-member flat reduced waste by 22%. Keep a shared digital ledger updated every night after dinner so border deposits stay completely transparent."
+            },
+            {
+                id: 102,
+                title: "Rent Checklist & Landlord Agreement Tips for Newcomers in Jhawtala, Cumilla",
+                tag: "Housing & Rent",
+                author: "Nayeem Hasan • Jhawtala Housing Watch",
+                date: "Nov 29, 2026",
+                summary: "Essential clauses to verify before paying advance security deposits: sub-meter electricity rates, water pump schedules, and guest policies.",
+                fullText: "Before finalizing a bachelor flat or seat near Jhawtala Mor, always inspect the individual electric sub-meter reading on move-in day and record a photo. Confirm whether the building has backup IPS/generator support for Wi-Fi routers during load-shedding, verify roof access hours, and ensure service charges (garbage, guard, water) are itemized in writing."
+            },
+            {
+                id: 103,
+                title: "High-Speed Fiber Wi-Fi & Power Backup Setup for Remote Workers & Students",
+                tag: "Utilities & Wi-Fi",
+                author: "Ariful Islam • Freelancer Collective",
+                date: "Nov 24, 2026",
+                summary: "Pairing a 40 Mbps shared fiber connection with a mini DC router UPS ensures uninterrupted Zoom calls and online classes.",
+                fullText: "For bachelors working remotely or attending evening online courses in Jhawtala, power cuts can disrupt deadlines. Investing ৳1,400 in a dedicated 12V Mini Router UPS keeps your optical fiber ONU and dual-band router running for up to 4 hours during outages. Splitting a 40 Mbps package across 4 roommates costs less than ৳300 per person."
+            }
+        ];
+
+        const PODCAST_EPISODES = [
+            {
+                id: 0,
+                badge: "EPISODE 01",
+                title: "Building Digital Solvency from Cumilla to NY",
+                guests: "Host: Simran • Guests: Asad & Hani",
+                durationStr: "18:45",
+                durationSec: 1125,
+                freq: 261.63, // C4 musical base for gentle synth ambient pulse
+                desc: "An unfiltered conversation on youth startups, digital marketing solvency by Neropama Prasad, and bridging local talent with global audiences."
+            },
+            {
+                id: 1,
+                badge: "EPISODE 02",
+                title: "Late Night Adda: Bachelor Life, Tea & Big Dreams",
+                guests: "Host: Simran • Guests: Razzak, Manik & Sabby",
+                durationStr: "24:10",
+                durationSec: 1450,
+                freq: 293.66, // D4
+                desc: "Stories from Jhawtala evenings, Liton Tea Store debates, friendship milestones, and balancing creative passion with everyday hustle."
+            },
+            {
+                id: 2,
+                badge: "EPISODE 03",
+                title: "Community Healthcare, Fisheries AI & Future Tech",
+                guests: "Host: Simran • Full Twoptjabs Circle",
+                durationStr: "21:30",
+                durationSec: 1290,
+                freq: 329.63, // E4
+                desc: "Exploring how practical AI tools are empowering fish farmers, hospital patients, and student education funds across Bangladesh."
+            }
+        ];
+
+        const TWOPTJABS_FRIENDS = [
+            {
+                name: "Simran",
+                role: "Lead Host • Simran Podcast Sessions",
+                badge: "Podcast Host",
+                bio: "Curating heartfelt conversations, cultural spotlights, and entrepreneurial stories at Twoptjabs Studio.",
+                color: "from-amber-500 to-red-600"
+            },
+            {
+                name: "Asad",
+                role: "Creative Strategist & Co-Producer",
+                badge: "Twoptjabs Circle",
+                bio: "Driving episode concepts, community outreach, and regional sports & youth discussions.",
+                color: "from-blue-500 to-indigo-600"
+            },
+            {
+                name: "Hani",
+                role: "Editorial Voice & Cultural Panelist",
+                badge: "Twoptjabs Circle",
+                bio: "Bringing sharp perspectives on modern lifestyle, education, and cross-border storytelling.",
+                color: "from-emerald-500 to-teal-600"
+            },
+            {
+                name: "Razzak",
+                role: "Operations & Community Coordinator",
+                badge: "Twoptjabs Circle",
+                bio: "Connecting local Cumilla initiatives, grassroots events, and listener Q&A segments.",
+                color: "from-purple-500 to-pink-600"
+            },
+            {
+                name: "Manik",
+                role: "Audio/Visual & Production Lead",
+                badge: "Twoptjabs Circle",
+                bio: "Crafting the acoustic atmosphere, studio sessions, and visual identity of Twoptjabs.",
+                color: "from-cyan-500 to-blue-600"
+            },
+            {
+                name: "Sabby",
+                role: "Digital Engagement & Guest Relations",
+                badge: "Twoptjabs Circle",
+                bio: "Managing listener communities, live session highlights, and collaborative campaigns.",
+                color: "from-rose-500 to-amber-600"
+            }
+        ];
+
+        // ==========================================
+        // 2. THEME & LIVE DATE INITIALIZATION
+        // ==========================================
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIconDark = document.getElementById('theme-icon-dark');
+        const themeIconLight = document.getElementById('theme-icon-light');
+        const themeLabel = document.getElementById('theme-label');
+
+        function applyTheme(isDark) {
+            if (isDark) {
+                htmlEl.classList.add('dark');
+                themeIconDark.classList.remove('hidden');
+                themeIconLight.classList.add('hidden');
+                themeLabel.textContent = 'Light Mode';
+            } else {
+                htmlEl.classList.remove('dark');
+                themeIconDark.classList.add('hidden');
+                themeIconLight.classList.remove('hidden');
+                themeLabel.textContent = 'Dark Mode';
+            }
+        }
+
+        // Check system preference or saved theme
+        const savedTheme = localStorage.getItem('pricila_theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
+
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = !htmlEl.classList.contains('dark');
+            applyTheme(isDark);
+            localStorage.setItem('pricila_theme', isDark ? 'dark' : 'light');
+        });
+
+        // Set Live Formatted Date
+        function updateLiveDate() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('live-date-display').textContent = now.toLocaleDateString('en-US', options);
+        }
+        updateLiveDate();
+
+        // ==========================================
+        // 3. COMMUNITY & LOCAL SERVICES DROPDOWN & MODAL
+        // ==========================================
+        const servicesDropdownBtn = document.getElementById('services-dropdown-btn');
+        const servicesDropdownMenu = document.getElementById('services-dropdown-menu');
+        const servicesChevron = document.getElementById('services-chevron');
+        const servicesListEl = document.getElementById('services-list');
+
+        function renderServicesDropdown() {
+            servicesListEl.innerHTML = LOCAL_SERVICES.map((srv, idx) => `
+                <button onclick="openServiceModalByIndex(${idx})" class="w-full text-left px-4 py-3 hover:bg-amber-50/80 dark:hover:bg-gray-800/80 transition flex items-start justify-between gap-3 cursor-pointer group">
+                    <div>
+                        <p class="text-xs font-bold text-gray-900 dark:text-white group-hover:text-amber-700 dark:group-hover:text-amber-400 transition">
+                            ${srv.name}
+                        </p>
+                        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">${srv.category}</p>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-400 group-hover:text-amber-600 shrink-0 mt-0.5"></i>
+                </button>
+            `).join('');
+        }
+
+        servicesDropdownBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isHidden = servicesDropdownMenu.classList.contains('hidden');
+            servicesDropdownMenu.classList.toggle('hidden', !isHidden);
+            servicesChevron.classList.toggle('rotate-180', isHidden);
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!document.getElementById('services-dropdown-container').contains(e.target)) {
+                servicesDropdownMenu.classList.add('hidden');
+                servicesChevron.classList.remove('rotate-180');
+            }
+        });
+
+        let activeService = null;
+        function openServiceModalByIndex(idx) {
+            activeService = LOCAL_SERVICES[idx];
+            if (!activeService) return;
+            servicesDropdownMenu.classList.add('hidden');
+            servicesChevron.classList.remove('rotate-180');
+
+            document.getElementById('service-modal-badge').textContent = activeService.category;
+            document.getElementById('service-modal-name').textContent = activeService.name;
+            document.getElementById('service-modal-desc').textContent = activeService.desc;
+            document.getElementById('service-modal-location').textContent = activeService.location;
+            document.getElementById('service-modal-hours').textContent = activeService.hours;
+            document.getElementById('service-modal-features').textContent = activeService.features;
+            document.getElementById('service-booking-feedback').classList.add('hidden');
+            document.getElementById('service-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function openServiceModal(serviceName) {
+            const idx = LOCAL_SERVICES.findIndex(s => s.name.toLowerCase().includes(serviceName.toLowerCase()));
+            if (idx !== -1) openServiceModalByIndex(idx);
+        }
+
+        function closeServiceModal() {
+            document.getElementById('service-modal').classList.add('hidden');
+        }
+
+        function triggerServiceInquiry() {
+            if (!activeService) return;
+            const feedbackEl = document.getElementById('service-booking-feedback');
+            const token = 'PNY-' + Math.floor(1000 + Math.random() * 9000);
+            feedbackEl.innerHTML = `<strong>Priority Desk Pass Generated (${token}):</strong> Present this reference at <em>${activeService.name}</em> or mention Pricila NewYork Portal for assisted service.`;
+            feedbackEl.classList.remove('hidden');
+        }
+
+        // ==========================================
+        // 4. NEWS PORTAL GRID & ARTICLE READER MODAL
+        // ==========================================
+        let currentCategory = 'all';
+        let currentSearchQuery = '';
+
+        function renderNews() {
+            const featuredContainer = document.getElementById('featured-story-container');
+            const gridContainer = document.getElementById('news-grid');
+
+            const filtered = NEWS_ARTICLES.filter(art => {
+                const matchesCat = currentCategory === 'all' || art.category === currentCategory;
+                const q = currentSearchQuery.toLowerCase().trim();
+                const matchesSearch = !q || art.title.toLowerCase().includes(q) || art.excerpt.toLowerCase().includes(q) || art.category.toLowerCase().includes(q);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                featuredContainer.innerHTML = '';
+                gridContainer.innerHTML = `
+                    <div class="col-span-full text-center py-12 rounded-2xl bg-white dark:bg-editorial-darkCard border border-gray-200 dark:border-editorial-darkBorder">
+                        <p class="text-gray-500 dark:text-gray-400 text-sm">No articles matched your current filter. Try clearing the search or switching categories.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // First article as Featured Lead Story
+            const lead = filtered[0];
+            const rest = filtered.slice(1);
+
+            featuredContainer.innerHTML = `
+                <article onclick="openArticleModal(${lead.id})" class="group cursor-pointer rounded-2xl bg-white dark:bg-editorial-darkCard border border-gray-200 dark:border-editorial-darkBorder shadow-md hover:shadow-xl transition overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                    <div class="lg:col-span-5 bg-gradient-to-br ${lead.gradient} p-8 flex flex-col justify-between text-white min-h-[220px]">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-bold uppercase tracking-wider">
+                                ${lead.category}
+                            </span>
+                            <span class="text-xs text-white/80 font-medium">Lead Dispatch</span>
+                        </div>
+                        <div class="my-6 flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <i data-lucide="${lead.icon}" class="w-8 h-8 text-white"></i>
+                            </div>
+                        </div>
+                        <div class="text-xs text-white/80 flex items-center justify-between">
+                            <span>${lead.location}</span>
+                            <span>${lead.time}</span>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-editorial-accent dark:text-red-400">Featured Cover Story</span>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mt-2 group-hover:text-editorial-accent dark:group-hover:text-red-400 transition leading-snug">
+                                ${lead.title}
+                            </h3>
+                            <p class="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                                ${lead.excerpt}
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">${lead.author}</span>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-editorial-accent dark:text-red-400 group-hover:translate-x-1 transition-transform">
+                                Read Full Article <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            `;
+
+            gridContainer.innerHTML = rest.map(art => `
+                <article onclick="openArticleModal(${art.id})" class="group cursor-pointer rounded-2xl bg-white dark:bg-editorial-darkCard border border-gray-200 dark:border-editorial-darkBorder shadow-sm hover:shadow-lg transition flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <div class="h-32 bg-gradient-to-r ${art.gradient} p-4 flex items-start justify-between text-white">
+                            <span class="px-2.5 py-0.5 rounded bg-black/30 backdrop-blur text-[11px] font-bold uppercase tracking-wider">
+                                ${art.category}
+                            </span>
+                            <i data-lucide="${art.icon}" class="w-6 h-6 text-white/80 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div class="p-5">
+                            <div class="text-[11px] text-gray-500 dark:text-gray-400 mb-1.5 flex items-center justify-between">
+                                <span>${art.location}</span>
+                                <span>${art.time}</span>
+                            </div>
+                            <h3 class="font-serif text-lg font-bold text-gray-900 dark:text-white group-hover:text-editorial-accent dark:group-hover:text-red-400 transition leading-snug">
+                                ${art.title}
+                            </h3>
+                            <p class="mt-2 text-xs sm:text-sm text-gray-600 dark:text-gray-400 line-clamp-3 leading-relaxed">
+                                ${art.excerpt}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3.5 bg-gray-50/70 dark:bg-gray-900/40 border-t border-gray-100 dark:border-gray-800 flex items-center justify-between">
+                        <span class="text-[11px] font-medium text-gray-500 dark:text-gray-400 truncate max-w-[60%]">${art.author}</span>
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-editorial-accent dark:text-red-400">
+                            Read Full <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function filterNewsByCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                const isSelected = btn.dataset.category === cat;
+                btn.classList.toggle('bg-editorial-accent', isSelected);
+                btn.classList.toggle('text-white', isSelected);
+                btn.classList.toggle('font-semibold', isSelected);
+                btn.classList.toggle('text-gray-700', !isSelected);
+                btn.classList.toggle('dark:text-gray-300', !isSelected);
+            });
+            document.getElementById('current-category-label').textContent =
+                cat === 'all' ? 'Top Stories • All Sections' : `Section Desk • ${cat}`;
+            renderNews();
+        }
+
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => filterNewsByCategory(btn.dataset.category));
+        });
+
+        document.getElementById('news-search').addEventListener('input', (e) => {
+            currentSearchQuery = e.target.value;
+            renderNews();
+        });
+
+        function openArticleModal(id) {
+            const art = NEWS_ARTICLES.find(a => a.id === id);
+            if (!art) return;
+            document.getElementById('modal-article-category').textContent = art.category;
+            document.getElementById('modal-article-title').textContent = art.title;
+            document.getElementById('modal-article-author').textContent = art.author;
+            document.getElementById('modal-article-time').textContent = art.time;
+            document.getElementById('modal-article-location').textContent = art.location;
+            document.getElementById('modal-article-banner').innerHTML = `
+                <div class="w-full h-full bg-gradient-to-br ${art.gradient} flex items-center justify-center text-white p-6">
+                    <div class="text-center">
+                        <i data-lucide="${art.icon}" class="w-12 h-12 mx-auto mb-2 opacity-90"></i>
+                        <span class="text-xs uppercase tracking-widest opacity-80">Pricila NewYork Syndicate Dispatch</span>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-article-body').innerHTML = art.content.map(p => `<p>${p}</p>`).join('');
+            document.getElementById('article-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeArticleModal() {
+            document.getElementById('article-modal').classList.add('hidden');
+        }
+
+        // ==========================================
+        // 5. FOUR SPECIALIZED INTERACTIVE CHATBOTS
+        // ==========================================
+        const CHAT_CONFIG = {
+            pricila: {
+                botName: "Pricila AI",
+                greeting: "Welcome to Pricila NewYork! Ask me about today's Sports, Medicine, International, or Bangladesh headlines, our 9 local Cumilla & NY services, Jhawtala housing blogs, or Twoptjabs.",
+                badgeClass: "bg-red-700 text-white"
+            },
+            vanu: {
+                botName: "Vanu Prashed AI",
+                greeting: "Greetings! I am the AI Solvency of Fisheries advisor by Vanu Prashed. Ask me about pond water pH, dissolved oxygen, FCR feed ratios for Carp/Tilapia/Pangas, or hatchery profit solvency.",
+                badgeClass: "bg-teal-700 text-white"
+            },
+            payal: {
+                botName: "Payal Rani Das AI",
+                greeting: "Hello! I am Payal Rani Das Medicine Solvency assistant. I can help you organize daily prescription timings, prepare for fasting lab tests, or compare generic medicine cost solvency.",
+                badgeClass: "bg-blue-700 text-white"
+            },
+            juli: {
+                botName: "Matron Juli Rani Das",
+                greeting: "Namaskar & warm regards. I am Juli Rani Das Matron Consultancy. How may I assist you with hospital ward preparation, post-operative nursing hygiene, or maternal & newborn care guidance?",
+                badgeClass: "bg-rose-700 text-white"
+            }
+        };
+
+        function generateBotReply(botKey, userMsg) {
+            const q = userMsg.toLowerCase();
+
+            if (botKey === 'pricila') {
+                if (q.includes('headline') || q.includes('news') || q.includes('sport') || q.includes('bangladesh')) {
+                    return "Today's lead stories cover the Transatlantic AI Health Summit in NY, Cumilla's digital healthcare & Sadar Hospital modernization, Bangladesh's Winter Pace Academy, and Smart Aquaculture ROI. You can filter all stories in the Front Page Dispatch above!";
+                }
+                if (q.includes('service') || q.includes('hospital') || q.includes('store') || q.includes('tea') || q.includes('salon')) {
+                    return "Our 'Community & Local Services' menu in the top bar features 9 verified partners: Midtown Eye Hospital, Comilla Sadar Hospital, Liton Tea Store, Mehedi Varieties Store, Taspi Departmental Store, Sharda Salon, Comilla Sattar Khan Online Services, Mishti Mela Store Facilities, and Digital Marketive Solvency by Neropama Prasad.";
+                }
+                if (q.includes('twoptjabs') || q.includes('podcast') || q.includes('simran')) {
+                    return "Twoptjabs is our creative studio collective featuring Simran Podcast Sessions alongside Asad, Hani, Razzak, Manik, and Sabby. Scroll down to the Twoptjabs Studio section to play live podcast sessions!";
+                }
+                if (q.includes('jhawtala') || q.includes('home') || q.includes('bachelor')) {
+                    return "Check out the 'Jhawtala Bachelor Homes & Solutions' desk for mess meal-rate guides, rent checklists, and Wi-Fi/IPS tips in Cumilla—or submit your own living tip!";
+                }
+                return "I'm here to help you navigate Pricila NewYork! You can ask me about Sports, Medicine, International, or Bangladesh news, local Cumilla services, or the Shammi Prasad Fund of Education.";
+            }
+
+            if (botKey === 'vanu') {
+                if (q.includes('feed') || q.includes('fcr') || q.includes('tilapia') || q.includes('pangas') || q.includes('carp')) {
+                    return "<strong>Feed Solvency (FCR) Protocol:</strong> For semi-intensive Tilapia & Pangas ponds, target an FCR of 1.35–1.50. Feed 3–4% of total fish biomass daily split into two meals (8:30 AM & 4:30 PM) using floating pellets (28–32% protein in grow-out stage) to prevent bottom ammonia buildup.";
+                }
+                if (q.includes('ph') || q.includes('oxygen') || q.includes('water') || q.includes('pond')) {
+                    return "<strong>Water Quality Solvency:</strong> Maintain Dissolved Oxygen (DO) above 5.0 mg/L (run paddle-wheel aerators between 2:00 AM and 6:00 AM) and keep pond pH between 7.5 and 8.5. Apply agricultural lime (CaCO₃) at 1 kg/decimal if morning pH drops below 7.0.";
+                }
+                if (q.includes('roi') || q.includes('profit') || q.includes('solvency') || q.includes('cost')) {
+                    return "<strong>Fisheries Solvency Benchmark:</strong> Feed typically represents 60–65% of operational expenditure. Grading fingerlings by size every 30 days and avoiding overfeeding during cloudy weather improves net pond ROI by 18–24%.";
+                }
+                return "Vanu Prashed Fisheries AI Tip: Always check water transparency with a Secchi disk (ideal: 25–35 cm) before applying fertilizers or increasing daily pellet rations. Ask me about specific species, pH, or FCR ratios!";
+            }
+
+            if (botKey === 'payal') {
+                if (q.includes('schedule') || q.includes('prescription') || q.includes('organize') || q.includes('timing')) {
+                    return "<strong>Prescription Organization Guide:</strong> Group medications into 4 clear daily slots: Morning (Empty Stomach, 30 min pre-breakfast), Post-Breakfast, Post-Lunch, and Bedtime. Keep a dated blister-pack log and never split enteric-coated or sustained-release tablets unless instructed by your doctor.";
+                }
+                if (q.includes('lab') || q.includes('fasting') || q.includes('blood') || q.includes('test')) {
+                    return "<strong>Lab Test Preparation:</strong> For Fasting Blood Glucose and Lipid Profile tests, fast for 10–12 hours beforehand (plain water is permitted and encouraged to keep veins hydrated). Avoid heavy exercise or caffeine the morning of sample collection.";
+                }
+                if (q.includes('generic') || q.includes('cost') || q.includes('solvency') || q.includes('price')) {
+                    return "<strong>Pharmacy Solvency Insight:</strong> Ask your licensed pharmacist or physician about DGDA/FDA-approved generic equivalents sharing the exact same INN (International Nonproprietary Name) molecule—this routinely lowers monthly chronic-care medication expenses by 30–45%.";
+                }
+                return "I can help organize your medication timetable, explain standard lab test preparations, or share pharmacy cost-solvency tips. (Reminder: Please consult your physician for clinical diagnosis or dosage changes.)";
+            }
+
+            if (botKey === 'juli') {
+                if (q.includes('admission') || q.includes('checklist') || q.includes('sadar') || q.includes('ward')) {
+                    return "<strong>Hospital Ward Admission Checklist:</strong> Pack prior prescriptions, diagnostic reports, NID copy, 2 loose cotton outfits, personal toiletries, a thermos flask, and a small notebook to log doctor rounds and nurse vitals times at Comilla Sadar or referral clinics.";
+                }
+                if (q.includes('post-op') || q.includes('wound') || q.includes('surgery') || q.includes('home')) {
+                    return "<strong>Post-Operative Home Nursing Guidance:</strong> Wash hands thoroughly before checking surgical dressings, keep the incision dry for the first 48–72 hours unless instructed otherwise, monitor temperature twice daily, and seek prompt medical review if redness, swelling, or fever >100.4°F occurs.";
+                }
+                if (q.includes('maternal') || q.includes('newborn') || q.includes('mother') || q.includes('baby')) {
+                    return "<strong>Maternal & Newborn Care:</strong> Ensure iron-folic acid and calcium supplementation as prescribed, maintain exclusive breastfeeding for the first 6 months, keep the newborn warm with skin-to-skin care, and attend all scheduled postnatal checkups.";
+                }
+                return "Matron Juli Rani Das Desk: Whether preparing for inpatient admission, caring for an elderly family member at home, or organizing maternal care, share your situation and I will outline practical nursing care steps.";
+            }
+
+            return "How can I assist you today?";
+        }
+
+        function appendChatMessage(botKey, sender, htmlText) {
+            const container = document.getElementById(`chat-messages-${botKey}`);
+            const isBot = sender === 'bot';
+            const cfg = CHAT_CONFIG[botKey];
+
+            const wrapper = document.createElement('div');
+            wrapper.className = `flex ${isBot ? 'justify-start' : 'justify-end'}`;
+
+            wrapper.innerHTML = isBot ? `
+                <div class="max-w-[85%] rounded-2xl rounded-tl-sm px-3.5 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 shadow-xs text-gray-800 dark:text-gray-200 leading-relaxed">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-0.5">${cfg.botName}</span>
+                    <div>${htmlText}</div>
+                </div>
+            ` : `
+                <div class="max-w-[85%] rounded-2xl rounded-tr-sm px-3.5 py-2.5 ${cfg.badgeClass} shadow-xs leading-relaxed">
+                    <div>${htmlText}</div>
+                </div>
+            `;
+
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function initAllChats() {
+            Object.keys(CHAT_CONFIG).forEach(key => {
+                const container = document.getElementById(`chat-messages-${key}`);
+                container.innerHTML = '';
+                appendChatMessage(key, 'bot', CHAT_CONFIG[key].greeting);
+            });
+        }
+
+        function resetChat(botKey) {
+            const container = document.getElementById(`chat-messages-${botKey}`);
+            container.innerHTML = '';
+            appendChatMessage(botKey, 'bot', CHAT_CONFIG[botKey].greeting);
+        }
+
+        function handleChatSubmit(e, botKey) {
+            e.preventDefault();
+            const input = document.getElementById(`chat-input-${botKey}`);
+            const text = input.value.trim();
+            if (!text) return;
+
+            appendChatMessage(botKey, 'user', escapeHtml(text));
+            input.value = '';
+
+            setTimeout(() => {
+                const reply = generateBotReply(botKey, text);
+                appendChatMessage(botKey, 'bot', reply);
+            }, 320);
+        }
+
+        function sendQuickPrompt(botKey, promptText) {
+            appendChatMessage(botKey, 'user', escapeHtml(promptText));
+            setTimeout(() => {
+                const reply = generateBotReply(botKey, promptText);
+                appendChatMessage(botKey, 'bot', reply);
+            }, 280);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // ==========================================
+        // 6. JHAWTALA BACHELOR HOMES & SOLUTIONS BLOGS
+        // ==========================================
+        let jhawtalaBlogs = [...INITIAL_JHAWTALA_BLOGS];
+
+        function renderJhawtalaBlogs() {
+            const listEl = document.getElementById('jhawtala-blogs-list');
+            listEl.innerHTML = jhawtalaBlogs.map(blog => `
+                <article class="rounded-2xl bg-white dark:bg-editorial-darkCard border border-gray-200 dark:border-editorial-darkBorder p-5 shadow-sm hover:shadow-md transition">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                            ${escapeHtml(blog.tag)}
+                        </span>
+                        <span class="text-xs text-gray-500 dark:text-gray-400">${escapeHtml(blog.date)} • ${escapeHtml(blog.author)}</span>
+                    </div>
+                    <h3 class="font-serif text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
+                        ${escapeHtml(blog.title)}
+                    </h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 mt-1.5 leading-relaxed">
+                        ${escapeHtml(blog.summary)}
+                    </p>
+                    <div id="blog-full-${blog.id}" class="hidden mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 text-sm text-gray-700 dark:text-gray-300 leading-relaxed bg-amber-50/40 dark:bg-black/20 p-3.5 rounded-xl">
+                        ${escapeHtml(blog.fullText)}
+                    </div>
+                    <div class="mt-3 flex justify-end">
+                        <button onclick="toggleBlogExpand(${blog.id})" id="blog-btn-${blog.id}" class="text-xs font-bold text-amber-700 dark:text-amber-400 hover:underline flex items-center gap-1 cursor-pointer">
+                            <span>Read Full Solution</span>
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function toggleBlogExpand(id) {
+            const fullDiv = document.getElementById(`blog-full-${id}`);
+            const btn = document.getElementById(`blog-btn-${id}`);
+            const isHidden = fullDiv.classList.contains('hidden');
+            fullDiv.classList.toggle('hidden', !isHidden);
+            btn.innerHTML = isHidden
+                ? `<span>Collapse Guide</span><i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>`
+                : `<span>Read Full Solution</span><i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>`;
+            lucide.createIcons();
+        }
+
+        function toggleBlogForm() {
+            document.getElementById('new-blog-form-container').classList.toggle('hidden');
+        }
+
+        document.getElementById('toggle-blog-form-btn').addEventListener('click', toggleBlogForm);
+
+        document.getElementById('jhawtala-blog-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('blog-title-input').value.trim();
+            const tag = document.getElementById('blog-tag-input').value;
+            const author = document.getElementById('blog-author-input').value.trim();
+            const content = document.getElementById('blog-content-input').value.trim();
+            if (!title || !author || !content) return;
+
+            const newEntry = {
+                id: Date.now(),
+                title,
+                tag,
+                author,
+                date: "Just Now",
+                summary: content.length > 130 ? content.slice(0, 127) + "..." : content,
+                fullText: content
+            };
+
+            jhawtalaBlogs.unshift(newEntry);
+            renderJhawtalaBlogs();
+            e.target.reset();
+            toggleBlogForm();
+        });
+
+        // ==========================================
+        // 7. SHAMMI PRASAD FUND OF EDUCATION (DONATIONS)
+        // ==========================================
+        let fundRaised = 342500;
+        const fundGoal = 500000;
+        let donorsCount = 148;
+        const recentDonors = [
+            { name: "Neropama Prasad", amount: 5000, note: "Supporting student textbooks in Cumilla" },
+            { name: "Dr. Farhana Yasmin", amount: 2500, note: "Education for every child" },
+            { name: "Twoptjabs Collective", amount: 10000, note: "From Simran Podcast listeners!" }
+        ];
+
+        function updateDonationUI() {
+            const pct = Math.min(100, ((fundRaised / fundGoal) * 100)).toFixed(1);
+            document.getElementById('fund-raised-display').textContent = '৳' + fundRaised.toLocaleString('en-IN');
+            document.getElementById('fund-progress-bar').style.width = pct + '%';
+            document.getElementById('fund-percent-display').textContent = `${pct}% Funded`;
+            document.getElementById('fund-donors-count').textContent = `${donorsCount} Supporters`;
+
+            document.getElementById('recent-donors-list').innerHTML = recentDonors.slice(0, 3).map(d => `
+                <div class="flex items-center justify-between py-1 px-2 rounded bg-gray-50 dark:bg-gray-900/50">
+                    <span class="font-medium truncate max-w-[65%]">${escapeHtml(d.name)}</span>
+                    <span class="font-bold text-emerald-600 dark:text-emerald-400">৳${d.amount.toLocaleString('en-IN')}</span>
+                </div>
+            `).join('');
+        }
+
+        document.querySelectorAll('.preset-amt-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.preset-amt-btn').forEach(b => {
+                    b.classList.remove('active', 'border-2', 'border-editorial-accent', 'bg-red-50', 'dark:bg-red-950/40', 'text-editorial-accent', 'dark:text-red-300');
+                    b.classList.add('border', 'border-gray-300', 'dark:border-gray-700');
+                });
+                btn.classList.remove('border', 'border-gray-300', 'dark:border-gray-700');
+                btn.classList.add('active', 'border-2', 'border-editorial-accent', 'bg-red-50', 'dark:bg-red-950/40', 'text-editorial-accent', 'dark:text-red-300');
+                document.getElementById('donation-amount-input').value = btn.dataset.amount;
+            });
+        });
+
+        document.getElementById('donation-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const amt = parseInt(document.getElementById('donation-amount-input').value, 10);
+            if (isNaN(amt) || amt <= 0) return;
+
+            const rawName = document.getElementById('donor-name-input').value.trim();
+            const donorName = rawName || "Generous Supporter";
+            const note = document.getElementById('donor-message-input').value.trim() || "In support of Shammi Prasad Fund Of Education.";
+
+            fundRaised += amt;
+            donorsCount += 1;
+            recentDonors.unshift({ name: donorName, amount: amt, note });
+            updateDonationUI();
+
+            // Populate & Show Receipt Modal
+            document.getElementById('receipt-id').textContent = `SPF-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+            document.getElementById('receipt-donor').textContent = donorName;
+            document.getElementById('receipt-amount').textContent = '৳' + amt.toLocaleString('en-IN');
+            document.getElementById('receipt-date').textContent = new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+            document.getElementById('receipt-note').textContent = note;
+            document.getElementById('receipt-modal').classList.remove('hidden');
+
+            document.getElementById('donor-message-input').value = '';
+            lucide.createIcons();
+        });
+
+        function closeReceiptModal() {
+            document.getElementById('receipt-modal').classList.add('hidden');
+        }
+
+        // ==========================================
+        // 8. TWOPTJABS & SIMRAN PODCAST SESSIONS PLAYER
+        // ==========================================
+        let currentEpisodeIdx = 0;
+        let isPodcastPlaying = false;
+        let podcastElapsedSec = 0;
+        let podcastTimer = null;
+        let ambientSynth = null;
+        let ambientLoop = null;
+
+        function formatSeconds(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = Math.floor(sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function renderPodcastPlaylist() {
+            const listEl = document.getElementById('podcast-episode-list');
+            listEl.innerHTML = PODCAST_EPISODES.map((ep, idx) => {
+                const active = idx === currentEpisodeIdx;
+                return `
+                    <button onclick="selectEpisode(${idx})" class="w-full text-left p-3 rounded-xl border transition flex items-center justify-between gap-3 cursor-pointer ${
+                        active
+                        ? 'bg-amber-500/20 border-amber-500/60 text-white'
+                        : 'bg-black/30 border-white/5 hover:border-white/20 text-gray-300'
+                    }">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-mono font-bold text-amber-400">${ep.badge}</span>
+                                <span class="text-xs font-bold truncate">${ep.title}</span>
+                            </div>
+                            <p class="text-[11px] text-gray-400 truncate mt-0.5">${ep.guests}</p>
+                        </div>
+                        <span class="text-xs font-mono text-gray-400 shrink-0">${ep.durationStr}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderFriendsCircle() {
+            const grid = document.getElementById('friends-grid');
+            grid.innerHTML = TWOPTJABS_FRIENDS.map(friend => `
+                <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-500/40 transition flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${friend.color} flex items-center justify-center font-serif font-bold text-lg text-white shrink-0 shadow">
+                        ${friend.name.charAt(0)}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="font-bold text-sm text-white truncate">${friend.name}</h4>
+                            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-amber-300 shrink-0">${friend.badge}</span>
+                        </div>
+                        <p class="text-[11px] text-amber-400/90 font-medium">${friend.role}</p>
+                        <p class="text-xs text-gray-400 mt-0.5 line-clamp-1">${friend.bio}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadEpisodeUI(idx) {
+            const ep = PODCAST_EPISODES[idx];
+            document.getElementById('podcast-ep-badge').textContent = ep.badge;
+            document.getElementById('podcast-current-title').textContent = ep.title;
+            document.getElementById('podcast-current-guests').textContent = ep.guests;
+            document.getElementById('podcast-current-desc').textContent = ep.desc;
+            document.getElementById('podcast-time-total').textContent = ep.durationStr;
+            podcastElapsedSec = 0;
+            updatePodcastProgressUI();
+            renderPodcastPlaylist();
+        }
+
+        function updatePodcastProgressUI() {
+            const ep = PODCAST_EPISODES[currentEpisodeIdx];
+            document.getElementById('podcast-time-current').textContent = formatSeconds(podcastElapsedSec);
+            const pct = (podcastElapsedSec / ep.durationSec) * 100;
+            document.getElementById('podcast-seek-bar').value = pct;
+        }
+
+        async function startStudioAudio() {
+            try {
+                if (typeof Tone !== 'undefined') {
+                    await Tone.start();
+                    if (!ambientSynth) {
+                        ambientSynth = new Tone.PolySynth(Tone.Synth, {
+                            oscillator: { type: "sine" },
+                            envelope: { attack: 0.8, decay: 0.5, sustain: 0.3, release: 1.5 }
+                        }).toDestination();
+                        ambientSynth.volume.value = -22;
+                    }
+                    const baseFreq = PODCAST_EPISODES[currentEpisodeIdx].freq;
+                    if (ambientLoop) ambientLoop.dispose();
+                    ambientLoop = new Tone.Loop(time => {
+                        ambientSynth.triggerAttackRelease([baseFreq, baseFreq * 1.25, baseFreq * 1.5], "2n", time);
+                    }, "2m").start(0);
+                    Tone.Transport.start();
+                }
+            } catch (err) {
+                // Fallback silently if browser blocks audio context
+            }
+        }
+
+        function stopStudioAudio() {
+            try {
+                if (typeof Tone !== 'undefined') {
+                    Tone.Transport.stop();
+                }
+            } catch (err) {}
+        }
+
+        function togglePodcastPlay() {
+            isPodcastPlaying = !isPodcastPlaying;
+            const visualizer = document.getElementById('podcast-visualizer');
+            const playIcon = document.getElementById('podcast-play-icon');
+            const playLabel = document.getElementById('podcast-play-label');
+
+            if (isPodcastPlaying) {
+                visualizer.classList.remove('paused');
+                playIcon.setAttribute('data-lucide', 'pause');
+                playLabel.textContent = 'Pause Session';
+                startStudioAudio();
+
+                podcastTimer = setInterval(() => {
+                    const ep = PODCAST_EPISODES[currentEpisodeIdx];
+                    podcastElapsedSec += 1;
+                    if (podcastElapsedSec >= ep.durationSec) {
+                        nextEpisode();
+                    } else {
+                        updatePodcastProgressUI();
+                    }
+                }, 1000);
+            } else {
+                visualizer.classList.add('paused');
+                playIcon.setAttribute('data-lucide', 'play');
+                playLabel.textContent = 'Play Session';
+                clearInterval(podcastTimer);
+                stopStudioAudio();
+            }
+            lucide.createIcons();
+        }
+
+        function selectEpisode(idx) {
+            const wasPlaying = isPodcastPlaying;
+            if (isPodcastPlaying) togglePodcastPlay();
+            currentEpisodeIdx = idx;
+            loadEpisodeUI(idx);
+            if (wasPlaying) togglePodcastPlay();
+        }
+
+        function nextEpisode() {
+            const nextIdx = (currentEpisodeIdx + 1) % PODCAST_EPISODES.length;
+            selectEpisode(nextIdx);
+        }
+
+        function prevEpisode() {
+            const prevIdx = (currentEpisodeIdx - 1 + PODCAST_EPISODES.length) % PODCAST_EPISODES.length;
+            selectEpisode(prevIdx);
+        }
+
+        document.getElementById('podcast-seek-bar').addEventListener('input', (e) => {
+            const ep = PODCAST_EPISODES[currentEpisodeIdx];
+            podcastElapsedSec = Math.floor((e.target.value / 100) * ep.durationSec);
+            updatePodcastProgressUI();
+        });
+
+        // ==========================================
+        // 9. BOOTSTRAP ALL SECTIONS ON LOAD
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderServicesDropdown();
+            renderNews();
+            initAllChats();
+            renderJhawtalaBlogs();
+            updateDonationUI();
+            loadEpisodeUI(0);
+            renderFriendsCircle();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
