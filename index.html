@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pricila NewYork | Global Journalism & Cumilla Community Hub</title>
+    <title>Puja's Virtual Home | Pricila NewYork</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Playfair Display for Editorial Masthead/Headlines & Inter for UI -->
@@ -238,7 +238,7 @@
             <div class="flex items-center space-x-4">
                 <div class="hidden md:flex items-center space-x-2 text-amber-400/90">
                     <i data-lucide="radio" class="w-3.5 h-3.5"></i>
-                    <span class="truncate max-w-xs lg:max-w-md">Breaking: Cumilla Healthcare & Fisheries AI Solvency Initiatives Expand Across Region</span>
+                    <span class="truncate max-w-xs lg:max-w-md">Breaking: Puja's Virtual Home brings community stories, music, and local support together</span>
                 </div>
                 <button id="theme-toggle" aria-label="Toggle Dark Mode" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gray-800 hover:bg-gray-700 text-gray-200 transition cursor-pointer">
                     <i id="theme-icon-dark" data-lucide="moon" class="w-3.5 h-3.5 hidden"></i>
@@ -263,11 +263,11 @@
             <div class="text-center">
                 <a href="#" class="inline-block group">
                     <h1 class="youth-wordmark font-serif text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-editorial-ink dark:text-white group-hover:opacity-90 transition">
-                        Pricila <span class="text-editorial-accent dark:text-red-500 italic">NewYork</span>
+                        Puja's <span class="text-editorial-accent dark:text-red-500 italic">Virtual Home</span>
                     </h1>
                 </a>
                 <p class="mt-1.5 text-xs sm:text-sm uppercase tracking-[0.22em] text-gray-600 dark:text-gray-400 font-medium">
-                    Global Perspectives • Medical Solvency • Cumilla Community Desk
+                    Puja's Virtual Home • Global Perspectives • Cumilla Community Desk
                 </p>
             </div>
 
@@ -290,7 +290,10 @@
                 <!-- News Category Filter Tabs -->
                 <div class="flex items-center overflow-x-auto no-scrollbar space-x-1 sm:space-x-2 py-1" id="category-tabs">
                     <button data-category="all" class="cat-btn active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-editorial-accent text-white transition cursor-pointer whitespace-nowrap">
-                        All News
+                        All Movies
+                    </button>
+                    <button data-category="Music" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800 transition cursor-pointer whitespace-nowrap">
+                        Music
                     </button>
                     <button data-category="Sports" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800 transition cursor-pointer whitespace-nowrap">
                         Sports
@@ -304,6 +307,9 @@
                     <button data-category="Bangladesh News" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800 transition cursor-pointer whitespace-nowrap">
                         Bangladesh News
                     </button>
+                    <button data-category="Jokes" class="cat-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800 transition cursor-pointer whitespace-nowrap">
+                        Jokes
+                    </button>
                 </div>
 
                 <!-- Right Side Nav Links & Community & Local Services Dropdown -->
@@ -314,12 +320,15 @@
                     <a href="#twoptjabs-section" class="hidden xl:inline-flex items-center gap-1 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:text-editorial-accent dark:hover:text-red-400 transition">
                         <i data-lucide="mic" class="w-3.5 h-3.5"></i> Twoptjabs & Podcast
                     </a>
+                    <a href="#kotwali-music-hubs" class="hidden xl:inline-flex items-center gap-1 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:text-editorial-accent dark:hover:text-red-400 transition">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Kotwali & Music
+                    </a>
 
                     <!-- Community & Local Services Dropdown -->
                     <div class="relative" id="services-dropdown-container">
-                        <button id="services-dropdown-btn" class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+                        <button id="services-dropdown-btn" aria-label="Community & Local Services of Thana Pukur Par" title="Community & Local Services of Thana Pukur Par" class="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
                             <i data-lucide="building-2" class="w-4 h-4"></i>
-                            <span>Community & Local Services</span>
+                            <span>Community & Local Services <span class="hidden sm:inline">• Thana Pukur Par</span></span>
                             <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200" id="services-chevron"></i>
                         </button>
 
@@ -327,10 +336,10 @@
                         <div id="services-dropdown-menu" class="hidden absolute right-0 mt-2 w-80 sm:w-96 rounded-xl bg-white dark:bg-editorial-darkCard shadow-2xl border border-gray-200 dark:border-editorial-darkBorder z-50 overflow-hidden">
                             <div class="px-4 py-3 bg-gray-50 dark:bg-gray-900/60 border-b border-gray-200 dark:border-editorial-darkBorder flex items-center justify-between">
                                 <div>
-                                    <h3 class="text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-white">Verified Partner Directory</h3>
-                                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Click any service for hours, desk & booking details</p>
+                                    <h3 class="text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-white">Thana Pukur Par Community Directory</h3>
+                                    <p class="text-[11px] text-gray-500 dark:text-gray-400">Open a listing for details and a priority inquiry reference</p>
                                 </div>
-                                <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">9 Active</span>
+                                <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">10 Listings</span>
                             </div>
                             <div id="services-list" class="max-h-96 overflow-y-auto divide-y divide-gray-100 dark:divide-gray-800">
                                 <!-- Populated dynamically via JS -->
@@ -368,11 +377,11 @@
                         New York ↔ Cumilla • Community-powered
                     </div>
                     <h2 id="welcome-heading" class="mt-5 max-w-2xl font-serif text-4xl font-extrabold leading-[1.08] tracking-tight text-gray-950 sm:text-5xl lg:text-6xl dark:text-white">
-                        Big stories.<br>
-                        <span class="bg-gradient-to-r from-pink-600 via-violet-600 to-teal-600 bg-clip-text text-transparent dark:from-pink-300 dark:via-violet-300 dark:to-teal-200">Local roots. Your voice.</span>
+                        Puja's<br>
+                        <span class="bg-gradient-to-r from-pink-600 via-violet-600 to-teal-600 bg-clip-text text-transparent dark:from-pink-300 dark:via-violet-300 dark:to-teal-200">Virtual Home.</span>
                     </h2>
                     <p class="mt-5 max-w-xl text-sm leading-7 text-gray-700 sm:text-base dark:text-gray-300">
-                        A bright, people-first home for community news, youth culture, practical local guides, and ideas connecting Cumilla with the world.
+                        Welcome to Puja's Corner: a bright, people-first home for community news, youth culture, practical local guides, music, and ideas connecting Cumilla with the world.
                     </p>
                     <div class="mt-7 flex flex-wrap gap-3">
                         <a href="#news-section" class="inline-flex items-center gap-2 rounded-full bg-gray-950 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-violet-900/15 transition hover:-translate-y-0.5 hover:bg-violet-700 dark:bg-white dark:text-gray-950 dark:hover:bg-violet-100">
@@ -389,11 +398,11 @@
                 </div>
                 <div class="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
                     <div class="youth-photo-frame mx-auto aspect-[4/4.5] w-[82%] max-w-[330px]">
-                        <img src="assets/jaan.png" alt="A community member at a lively evening gathering" width="350" height="420" fetchpriority="high">
+                        <img src="assets/puja.jpg" alt="Puja in a blue sari and white blouse" width="768" height="1024" fetchpriority="high">
                     </div>
                     <div class="absolute -bottom-4 left-0 rounded-2xl border border-white/80 bg-white/90 px-4 py-3 shadow-xl backdrop-blur dark:border-white/10 dark:bg-gray-900/85">
-                        <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-pink-600 dark:text-pink-300">Stories start here</p>
-                        <p class="mt-0.5 text-sm font-bold text-gray-900 dark:text-white">One community. Many perspectives.</p>
+                        <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-pink-600 dark:text-pink-300">Puja's Corner</p>
+                        <p class="mt-0.5 text-sm font-bold text-gray-900 dark:text-white">Your community, your stories.</p>
                     </div>
                     <div class="absolute -right-1 top-8 rotate-6 rounded-xl bg-[#e8f26c] px-3 py-2 text-xs font-black text-gray-900 shadow-lg sm:right-2">Stay curious ✦</div>
                 </div>
@@ -591,6 +600,86 @@
             </div>
         </section>
 
+        <section id="kotwali-music-hubs" class="pt-8 border-t-2 border-gray-300 dark:border-editorial-darkBorder">
+            <div class="max-w-3xl mb-7">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-violet-100 text-violet-800 dark:bg-violet-950/60 dark:text-violet-300 mb-2">
+                    <i data-lucide="headphones" class="w-3.5 h-3.5"></i> Community help & culture
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">Kotwali Helpline & Twoptjabs Music</h2>
+                <p class="mt-2 text-sm sm:text-base text-gray-600 dark:text-gray-400">Find a safe next step, or tune into an original synthesized instrumental made for your requested mood.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div id="kotwali-helpline" class="rounded-2xl bg-white dark:bg-editorial-darkCard border border-gray-200 dark:border-editorial-darkBorder shadow-lg flex flex-col overflow-hidden">
+                    <div class="p-4 bg-gradient-to-r from-blue-950 to-slate-800 text-white flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center border border-white/30">
+                                <i data-lucide="shield-check" class="w-5 h-5 text-sky-200"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base">Kotwali Thana Helpline</h3>
+                                <p class="text-xs text-sky-100">Private, practical safety guidance</p>
+                            </div>
+                        </div>
+                        <button onclick="resetChat('kotwali')" title="Clear Chat" class="p-2 rounded-lg hover:bg-white/10 transition text-sky-100 cursor-pointer">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="px-3.5 py-2 bg-rose-50 dark:bg-rose-950/40 border-b border-rose-200 dark:border-rose-900/60 text-xs text-rose-900 dark:text-rose-200">
+                        <strong>Immediate danger?</strong> Call Bangladesh National Emergency Service <a href="tel:999" class="font-bold underline">999</a>. This information assistant cannot contact police or submit a report. Avoid sharing names, addresses, or identifying details here.
+                    </div>
+                    <div id="chat-messages-kotwali" class="p-4 h-64 overflow-y-auto space-y-3 bg-blue-50/30 dark:bg-black/20 text-sm"></div>
+                    <div class="px-3 py-2 bg-gray-100 dark:bg-gray-900/60 border-t border-gray-200 dark:border-editorial-darkBorder flex gap-1.5 overflow-x-auto no-scrollbar">
+                        <button onclick="sendQuickPrompt('kotwali', 'I am in immediate danger')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-editorial-darkCard border border-gray-300 dark:border-gray-700 hover:border-blue-500 whitespace-nowrap cursor-pointer">Immediate danger</button>
+                        <button onclick="sendQuickPrompt('kotwali', 'How can I report harassment or mistreatment?')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-editorial-darkCard border border-gray-300 dark:border-gray-700 hover:border-blue-500 whitespace-nowrap cursor-pointer">Report mistreatment</button>
+                        <button onclick="sendQuickPrompt('kotwali', 'How should I preserve evidence safely?')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-editorial-darkCard border border-gray-300 dark:border-gray-700 hover:border-blue-500 whitespace-nowrap cursor-pointer">Preserve evidence</button>
+                    </div>
+                    <form onsubmit="handleChatSubmit(event, 'kotwali')" class="p-3 bg-white dark:bg-editorial-darkCard border-t border-gray-200 dark:border-editorial-darkBorder flex gap-2">
+                        <input id="chat-input-kotwali" type="text" placeholder="Ask for a safe next step (don't share private details)" class="flex-1 px-3.5 py-2 rounded-xl text-sm bg-gray-100 dark:bg-gray-800 border border-transparent focus:border-blue-600 focus:outline-none">
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white font-semibold text-sm flex items-center gap-1.5 transition cursor-pointer">Ask <i data-lucide="send" class="w-3.5 h-3.5"></i></button>
+                    </form>
+                </div>
+
+                <div id="twoptjabs-music" class="rounded-2xl bg-white dark:bg-editorial-darkCard border border-gray-200 dark:border-editorial-darkBorder shadow-lg flex flex-col overflow-hidden">
+                    <div class="p-4 bg-gradient-to-r from-violet-950 to-fuchsia-900 text-white flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center border border-white/30">
+                                <i data-lucide="gamepad-2" class="w-5 h-5 text-fuchsia-200"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base">Twoptjabs Music & Gaming Desk</h3>
+                                <p class="text-xs text-fuchsia-100">Music and game-night companion</p>
+                            </div>
+                        </div>
+                        <button onclick="resetChat('music')" title="Clear Chat" class="p-2 rounded-lg hover:bg-white/10 transition text-fuchsia-100 cursor-pointer">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="p-4 bg-gradient-to-br from-violet-50 to-fuchsia-50 dark:from-violet-950/40 dark:to-fuchsia-950/30 border-b border-violet-100 dark:border-violet-900/60">
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-bold uppercase tracking-widest text-violet-700 dark:text-violet-300">Now playing</span>
+                                <p id="music-now-playing" class="mt-1 font-serif text-lg font-bold text-gray-900 dark:text-white truncate">Choose a sound to begin</p>
+                                <p class="text-xs text-gray-600 dark:text-gray-400">Original synthesized instrumentals · no commercial recordings</p>
+                            </div>
+                            <button id="music-play-btn" type="button" onclick="toggleMusicPlayback()" class="shrink-0 rounded-full bg-violet-700 hover:bg-violet-800 px-4 py-2 text-sm font-bold text-white transition cursor-pointer">
+                                <span id="music-play-label">Play</span>
+                            </button>
+                        </div>
+                        <div class="mt-3 flex flex-wrap gap-2">
+                            <button type="button" onclick="requestMusicMood('Lo-fi study')" class="rounded-full border border-violet-300 bg-white/80 px-3 py-1 text-xs font-semibold text-violet-800 hover:bg-white dark:border-violet-800 dark:bg-black/20 dark:text-violet-200 cursor-pointer">Lo-fi study</button>
+                            <button type="button" onclick="requestMusicMood('Chill piano')" class="rounded-full border border-violet-300 bg-white/80 px-3 py-1 text-xs font-semibold text-violet-800 hover:bg-white dark:border-violet-800 dark:bg-black/20 dark:text-violet-200 cursor-pointer">Chill piano</button>
+                            <button type="button" onclick="requestMusicMood('8-bit game')" class="rounded-full border border-violet-300 bg-white/80 px-3 py-1 text-xs font-semibold text-violet-800 hover:bg-white dark:border-violet-800 dark:bg-black/20 dark:text-violet-200 cursor-pointer">8-bit game</button>
+                        </div>
+                    </div>
+                    <div id="chat-messages-music" class="p-4 h-52 overflow-y-auto space-y-3 bg-violet-50/30 dark:bg-black/20 text-sm"></div>
+                    <form onsubmit="handleChatSubmit(event, 'music')" class="p-3 bg-white dark:bg-editorial-darkCard border-t border-gray-200 dark:border-editorial-darkBorder flex gap-2">
+                        <input id="chat-input-music" type="text" placeholder="Request a music mood or game-night idea..." class="flex-1 px-3.5 py-2 rounded-xl text-sm bg-gray-100 dark:bg-gray-800 border border-transparent focus:border-violet-600 focus:outline-none">
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-violet-700 hover:bg-violet-800 text-white font-semibold text-sm flex items-center gap-1.5 transition cursor-pointer">Request <i data-lucide="send" class="w-3.5 h-3.5"></i></button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
         <!-- SECTION 3: JHAWTALA BACHELOR HOMES & SOLUTIONS BLOGS + SHAMMI PRASAD DONATION BOX -->
         <section class="pt-8 border-t-2 border-gray-300 dark:border-editorial-darkBorder grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
@@ -668,7 +757,7 @@
                     <div class="p-5 bg-gradient-to-br from-editorial-accent via-red-800 to-amber-900 text-white">
                         <div class="flex items-center justify-between mb-2">
                             <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-bold uppercase tracking-wider">
-                                Verified Philanthropy
+                                Fundraiser Preview
                             </span>
                             <i data-lucide="graduation-cap" class="w-6 h-6 text-amber-300"></i>
                         </div>
@@ -721,6 +810,9 @@
 
                         <!-- Custom Amount & Donor Details Form -->
                         <form id="donation-form" class="space-y-3">
+                            <p class="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+                                Demo only: this updates the on-page progress and creates a preview receipt. No payment is processed.
+                            </p>
                             <div>
                                 <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">Custom Amount (৳)</label>
                                 <input type="number" id="donation-amount-input" value="1000" min="50" required class="w-full px-3.5 py-2 rounded-xl text-sm font-bold bg-gray-50 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-editorial-accent">
@@ -741,7 +833,7 @@
 
                         <!-- Recent Donors Ticker -->
                         <div class="pt-3 border-t border-gray-200 dark:border-gray-800">
-                            <p class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Recent Contributions</p>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2">Example Supporters</p>
                             <div id="recent-donors-list" class="space-y-1.5 text-xs text-gray-700 dark:text-gray-300">
                                 <!-- Populated via JS -->
                             </div>
@@ -751,7 +843,7 @@
             </aside>
         </section>
 
-        <!-- SECTION 4: TWOPTJABS CREATIVE COLLECTIVE & SIMRAN PODCAST SESSIONS -->
+        <!-- SECTION 4: TWOPTJABS CREATIVE COLLECTIVE & AMRITA AND SIMRAN PODCAST SESSIONS -->
         <section id="twoptjabs-section" class="pt-10 border-t-2 border-gray-300 dark:border-editorial-darkBorder">
             <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-gray-900 to-black text-white p-6 sm:p-10 shadow-2xl border border-gray-800">
                 <!-- Header -->
@@ -764,7 +856,7 @@
                             Twoptjabs <span class="text-amber-400 italic font-normal">Studio & Friends</span>
                         </h2>
                         <p class="mt-2 text-sm sm:text-base text-gray-400 max-w-2xl">
-                            Powered by Digital Marketive Solvency by Neropama Prasad — bringing together voices, entrepreneurship, storytelling, and the flagship <strong class="text-white">Simran Podcast Sessions</strong>.
+                            Powered by Digital Marketive Solvency by Neropama Prasad — bringing together voices, entrepreneurship, storytelling, and the flagship <strong class="text-white">Amrita & Simran Podcast Sessions</strong>.
                         </p>
                     </div>
                     <div class="flex items-center gap-2 text-xs text-gray-400 bg-white/5 px-4 py-2.5 rounded-xl border border-white/10">
@@ -776,13 +868,13 @@
                 <!-- Main Grid: Simran Podcast Player + Friends Collective -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
 
-                    <!-- Left 7 Cols: Simran Podcast Sessions Interactive Audio Player -->
+                    <!-- Left 7 Cols: Amrita & Simran Podcast Sessions Interactive Audio Player -->
                     <div class="lg:col-span-7 bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-6">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-4">
                                 <span class="text-xs font-bold uppercase tracking-widest text-amber-400 flex items-center gap-1.5">
                                     <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-                                    Simran Podcast Sessions
+                                    Amrita & Simran Podcast Sessions
                                 </span>
                                 <span id="podcast-ep-badge" class="text-xs font-mono text-gray-400 bg-black/40 px-2.5 py-1 rounded-md">EPISODE 01</span>
                             </div>
@@ -848,7 +940,7 @@
                                 The Twoptjabs Circle
                             </h3>
                             <p class="text-xs text-gray-400 mb-4">
-                                Featuring our core friends, creative producers, and regular voices on Simran Podcast Sessions.
+                                Featuring our core friends, creative producers, and regular voices on Amrita & Simran Podcast Sessions.
                             </p>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3" id="friends-grid">
@@ -882,10 +974,10 @@
         <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
             <div class="md:col-span-2 space-y-3">
                 <h2 class="font-serif text-3xl font-extrabold text-white">
-                    Pricila <span class="text-red-500 italic">NewYork</span>
+                    Puja's <span class="text-red-500 italic">Virtual Home</span>
                 </h2>
                 <p class="text-sm text-gray-400 max-w-md leading-relaxed">
-                    Bridging international journalism, healthcare & aquaculture AI solvency, Jhawtala community living solutions, and the Twoptjabs creative collective.
+                    A community home for stories, local help, health and fisheries advice, Jhawtala living guides, education support, music, and the Twoptjabs collective.
                 </p>
                 <div class="pt-2 flex flex-wrap gap-2 text-xs text-gray-400">
                     <span class="px-2.5 py-1 rounded bg-white/5 border border-white/10">New York Bureau</span>
@@ -896,9 +988,11 @@
                 <h3 class="text-xs font-bold uppercase tracking-widest text-white mb-3">Editorial Sections</h3>
                 <ul class="space-y-2 text-sm text-gray-400">
                     <li><a href="#news-section" onclick="filterNewsByCategory('Sports')" class="hover:text-white transition">Sports Desk</a></li>
+                    <li><a href="#news-section" onclick="filterNewsByCategory('Music')" class="hover:text-white transition">Music Desk</a></li>
                     <li><a href="#news-section" onclick="filterNewsByCategory('Medicine')" class="hover:text-white transition">Medicine & Health</a></li>
                     <li><a href="#news-section" onclick="filterNewsByCategory('International')" class="hover:text-white transition">International Affairs</a></li>
                     <li><a href="#news-section" onclick="filterNewsByCategory('Bangladesh News')" class="hover:text-white transition">Bangladesh News</a></li>
+                    <li><a href="#news-section" onclick="filterNewsByCategory('Jokes')" class="hover:text-white transition">Jokes</a></li>
                     <li><a href="#jhawtala-blogs" class="hover:text-white transition">Jhawtala Bachelor Homes</a></li>
                 </ul>
             </div>
@@ -909,12 +1003,14 @@
                     <li><a href="#vanu-fisheries-ai" class="hover:text-white transition">Vanu Prashed Fisheries AI</a></li>
                     <li><a href="#payal-medicine-ai" class="hover:text-white transition">Payal Rani Das Medicine AI</a></li>
                     <li><a href="#juli-matron-ai" class="hover:text-white transition">Juli Rani Das Matron Desk</a></li>
+                    <li><a href="#kotwali-helpline" class="hover:text-white transition">Kotwali Thana Helpline</a></li>
+                    <li><a href="#twoptjabs-music" class="hover:text-white transition">Twoptjabs Music & Gaming</a></li>
                     <li><a href="#donation-section" class="hover:text-amber-400 text-amber-400/90 transition">Shammi Prasad Education Fund</a></li>
                 </ul>
             </div>
         </div>
         <div class="border-t border-gray-800 py-5 px-4 text-center text-xs text-gray-500">
-            © 2026 Pricila NewYork & Twoptjabs Collective. All Rights Reserved.
+            © 2026 Puja's Virtual Home • Pricila NewYork & Twoptjabs Collective.
         </div>
     </footer>
 
@@ -947,7 +1043,7 @@
         <div class="bg-white dark:bg-editorial-darkCard border border-gray-200 dark:border-editorial-darkBorder rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
             <div class="p-5 bg-gradient-to-r from-amber-700 to-editorial-ink text-white flex items-center justify-between">
                 <div>
-                    <span id="service-modal-badge" class="text-[10px] font-bold uppercase tracking-widest bg-white/20 px-2 py-0.5 rounded">Verified Service</span>
+                    <span id="service-modal-badge" class="text-[10px] font-bold uppercase tracking-widest bg-white/20 px-2 py-0.5 rounded">Community Listing</span>
                     <h3 id="service-modal-name" class="font-serif text-xl sm:text-2xl font-bold mt-1">Service Name</h3>
                 </div>
                 <button onclick="closeServiceModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-white cursor-pointer">
@@ -984,7 +1080,7 @@
                 <div class="flex items-center justify-end gap-2 pt-2">
                     <button onclick="closeServiceModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer">Close</button>
                     <button id="service-action-btn" onclick="triggerServiceInquiry()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow cursor-pointer">
-                        Request Priority Token / Info
+                        Request Priority Inquiry Pass
                     </button>
                 </div>
             </div>
@@ -999,7 +1095,7 @@
                     <i data-lucide="check" class="w-7 h-7 text-white"></i>
                 </div>
                 <h3 class="font-serif text-2xl font-bold">Contribution Confirmed</h3>
-                <p class="text-xs text-emerald-100 mt-1">Shammi Prasad Fund Of Education</p>
+                <p class="text-xs text-emerald-100 mt-1">Preview receipt • No payment processed</p>
             </div>
             <div class="p-6 space-y-4 text-sm">
                 <div class="border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-xl p-4 space-y-2.5 bg-gray-50 dark:bg-gray-900/50">
@@ -1109,6 +1205,14 @@
                 hours: "Mon – Sat: 10:00 AM – 8:00 PM",
                 features: "ROI-Focused Social Media Campaigns, SEO & Content Strategy, Podcast Monetization, Local Business Branding & Analytics.",
                 desc: "Led by Neropama Prasad under the Twoptjabs banner, helping local enterprises, healthcare clinics, and creators achieve sustainable digital growth and financial solvency."
+            },
+            {
+                name: "Thana Pukur Par Community Desk",
+                category: "Community Information & Local Support",
+                location: "Thana Pukur Par, Cumilla • Puja's Virtual Home",
+                hours: "Online portal • Community inquiries welcome anytime",
+                features: "Local resource information, community announcements, and priority inquiry passes for listed organizations.",
+                desc: "A community information point for residents of Thana Pukur Par. Use the inquiry pass for reference when contacting a listed organization directly; this portal does not book appointments or contact organizations on your behalf."
             }
         ];
 
@@ -1229,6 +1333,38 @@
                     "HEALTH DESK — Rising healthcare costs have prompted families to look closer at prescription budgeting without compromising therapeutic efficacy.",
                     "Licensed pharmacists note that approved generic formulations contain identical active ingredients and bioequivalence standards as flagship brands, offering substantial savings for long-term hypertension and diabetes management."
                 ]
+            },
+            {
+                id: 8,
+                category: "Music",
+                featured: false,
+                title: "Twoptjabs Opens a New Listening Room for Cumilla's Music and Gaming Community",
+                excerpt: "A new creative corner pairs original ambient listening sessions with friendly game-night recommendations and community playlists.",
+                author: "Twoptjabs Culture Desk",
+                time: "8 hours ago",
+                location: "Jhawtala, Cumilla",
+                gradient: "from-violet-900 to-indigo-950",
+                icon: "music-2",
+                content: [
+                    "CUMILLA — Twoptjabs Collective has opened a listening room for original synthesized instrumentals, gaming soundtracks, and friendly community recommendations.",
+                    "Visitors can ask the music desk for a mood or genre and hear a freshly synthesized instrumental. The studio does not stream commercial recordings."
+                ]
+            },
+            {
+                id: 9,
+                category: "Jokes",
+                featured: false,
+                title: "The Thanapukurpar Adda Desk: A Little Laugh for the Group Chat",
+                excerpt: "Why did the student bring a ladder to the library? The books on the top shelf were on another level.",
+                author: "Puja's Corner",
+                time: "Just now",
+                location: "Puja's Virtual Home",
+                gradient: "from-amber-700 to-rose-800",
+                icon: "laugh",
+                content: [
+                    "Why did the student bring a ladder to the library? The books on the top shelf were on another level.",
+                    "A little community humor for the day, shared from Puja's Corner."
+                ]
             }
         ];
 
@@ -1267,7 +1403,7 @@
                 id: 0,
                 badge: "EPISODE 01",
                 title: "Building Digital Solvency from Cumilla to NY",
-                guests: "Host: Simran • Guests: Asad & Hani",
+                guests: "Hosts: Simran & Amrita • Guests: Asad & Hani",
                 durationStr: "18:45",
                 durationSec: 1125,
                 freq: 261.63, // C4 musical base for gentle synth ambient pulse
@@ -1277,7 +1413,7 @@
                 id: 1,
                 badge: "EPISODE 02",
                 title: "Late Night Adda: Bachelor Life, Tea & Big Dreams",
-                guests: "Host: Simran • Guests: Razzak, Manik & Sabby",
+                guests: "Hosts: Simran & Amrita • Guests: Razzak, Manik & Sabby",
                 durationStr: "24:10",
                 durationSec: 1450,
                 freq: 293.66, // D4
@@ -1287,7 +1423,7 @@
                 id: 2,
                 badge: "EPISODE 03",
                 title: "Community Healthcare, Fisheries AI & Future Tech",
-                guests: "Host: Simran • Full Twoptjabs Circle",
+                guests: "Hosts: Simran & Amrita • Full Twoptjabs Circle",
                 durationStr: "21:30",
                 durationSec: 1290,
                 freq: 329.63, // E4
@@ -1297,8 +1433,15 @@
 
         const TWOPTJABS_FRIENDS = [
             {
+                name: "Amrita",
+                role: "Podcast Co-Host • Twoptjabs Studio",
+                badge: "Podcast Co-Host",
+                bio: "Co-hosting conversations on community life, culture, and creative ideas with Simran.",
+                color: "from-fuchsia-500 to-violet-600"
+            },
+            {
                 name: "Simran",
-                role: "Lead Host • Simran Podcast Sessions",
+                role: "Lead Host • Amrita & Simran Podcast Sessions",
                 badge: "Podcast Host",
                 bio: "Curating heartfelt conversations, cultural spotlights, and entrepreneurial stories at Twoptjabs Studio.",
                 color: "from-amber-500 to-red-600"
@@ -1350,6 +1493,8 @@
         const themeLabel = document.getElementById('theme-label');
 
         function applyTheme(isDark) {
+            themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+            themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
             if (isDark) {
                 htmlEl.classList.add('dark');
                 themeIconDark.classList.remove('hidden');
@@ -1449,7 +1594,7 @@
             if (!activeService) return;
             const feedbackEl = document.getElementById('service-booking-feedback');
             const token = 'PNY-' + Math.floor(1000 + Math.random() * 9000);
-            feedbackEl.innerHTML = `<strong>Priority Desk Pass Generated (${token}):</strong> Present this reference at <em>${activeService.name}</em> or mention Pricila NewYork Portal for assisted service.`;
+            feedbackEl.textContent = `Priority Inquiry Pass ${token}: Use this reference when contacting ${activeService.name}. It is not a booking or official approval; this portal cannot contact the organization on your behalf.`;
             feedbackEl.classList.remove('hidden');
         }
 
@@ -1568,7 +1713,7 @@
                 btn.classList.toggle('dark:text-gray-300', !isSelected);
             });
             document.getElementById('current-category-label').textContent =
-                cat === 'all' ? 'Top Stories • All Sections' : `Section Desk • ${cat}`;
+                cat === 'all' ? 'All Movies • All Sections' : `Section Desk • ${cat}`;
             renderNews();
         }
 
@@ -1612,7 +1757,7 @@
         const CHAT_CONFIG = {
             pricila: {
                 botName: "Pricila AI",
-                greeting: "Welcome to Pricila NewYork! Ask me about today's Sports, Medicine, International, or Bangladesh headlines, our 9 local Cumilla & NY services, Jhawtala housing blogs, or Twoptjabs.",
+                greeting: "Welcome to Puja's Virtual Home! Ask me about Music, Jokes, Sports, Medicine, International, or Bangladesh headlines, local services, Jhawtala housing guides, or Twoptjabs.",
                 badgeClass: "bg-red-700 text-white"
             },
             vanu: {
@@ -1629,6 +1774,16 @@
                 botName: "Matron Juli Rani Das",
                 greeting: "Namaskar & warm regards. I am Juli Rani Das Matron Consultancy. How may I assist you with hospital ward preparation, post-operative nursing hygiene, or maternal & newborn care guidance?",
                 badgeClass: "bg-rose-700 text-white"
+            },
+            kotwali: {
+                botName: "Kotwali Safety Guide",
+                greeting: "I can suggest general, safety-first next steps for reporting crime, harassment, or mistreatment. I cannot contact police or submit a report. If you're in immediate danger in Bangladesh, call 999. Please don't share names, addresses, or identifying details here.",
+                badgeClass: "bg-blue-800 text-white"
+            },
+            music: {
+                botName: "Twoptjabs Music Desk",
+                greeting: "Tell me a mood, music style, or game-night vibe. I can start an original synthesized instrumental here and suggest community game ideas. I don't stream or reproduce commercial songs.",
+                badgeClass: "bg-violet-700 text-white"
             }
         };
 
@@ -1640,7 +1795,7 @@
                     return "Today's lead stories cover the Transatlantic AI Health Summit in NY, Cumilla's digital healthcare & Sadar Hospital modernization, Bangladesh's Winter Pace Academy, and Smart Aquaculture ROI. You can filter all stories in the Front Page Dispatch above!";
                 }
                 if (q.includes('service') || q.includes('hospital') || q.includes('store') || q.includes('tea') || q.includes('salon')) {
-                    return "Our 'Community & Local Services' menu in the top bar features 9 verified partners: Midtown Eye Hospital, Comilla Sadar Hospital, Liton Tea Store, Mehedi Varieties Store, Taspi Departmental Store, Sharda Salon, Comilla Sattar Khan Online Services, Mishti Mela Store Facilities, and Digital Marketive Solvency by Neropama Prasad.";
+                    return "Open the Community & Local Services menu for 10 directory listings, including the Thana Pukur Par Community Desk. Each listing has its own details and a priority inquiry reference; the portal does not verify bookings or contact organizations.";
                 }
                 if (q.includes('twoptjabs') || q.includes('podcast') || q.includes('simran')) {
                     return "Twoptjabs is our creative studio collective featuring Simran Podcast Sessions alongside Asad, Hani, Razzak, Manik, and Sabby. Scroll down to the Twoptjabs Studio section to play live podcast sessions!";
@@ -1690,6 +1845,26 @@
                 return "Matron Juli Rani Das Desk: Whether preparing for inpatient admission, caring for an elderly family member at home, or organizing maternal care, share your situation and I will outline practical nursing care steps.";
             }
 
+            if (botKey === 'kotwali') {
+                if (q.includes('danger') || q.includes('urgent') || q.includes('right now') || q.includes('emergency')) {
+                    return "If you may be in immediate danger, move to a safer public place if possible and call Bangladesh National Emergency Service <a href=\"tel:999\" class=\"font-bold underline\">999</a>. Contact someone you trust. This assistant cannot dispatch help or submit a report.";
+                }
+                if (q.includes('evidence') || q.includes('proof') || q.includes('record')) {
+                    return "If it is safe, preserve original messages, photos, and dates without editing them, and keep a copy somewhere secure. Don't confront the person or put yourself at risk to collect evidence. Share it only with a trusted support person or the appropriate official authority.";
+                }
+                return "For crime, harassment, or mistreatment, prioritize your immediate safety and contact Kotwali Thana or an appropriate official authority directly to report it. If anyone is in immediate danger in Bangladesh, call 999. Write down what happened and when only if safe. This portal is not an official police channel; please don't send identifying details here.";
+            }
+
+            if (botKey === 'music') {
+                if (q.includes('game') || q.includes('gaming') || q.includes('8-bit')) {
+                    return "For game night, try a short co-op puzzle challenge or a friendly trivia round. I've queued the original 8-bit-inspired synth mood above. Ask for a different mood anytime.";
+                }
+                if (q.includes('song') || q.includes('track') || q.includes('music') || q.includes('play') || q.includes('lo-fi') || q.includes('piano')) {
+                    return "I've tuned the player above to your request with an original synthesized instrumental. Specific commercial recordings aren't streamed or recreated, but you can request a mood or genre.";
+                }
+                return "Try a cooperative game, a quick music-trivia round, or ask me for a new listening mood. The player makes original synthesized music rather than playing commercial recordings.";
+            }
+
             return "How can I assist you today?";
         }
 
@@ -1736,6 +1911,7 @@
             const text = input.value.trim();
             if (!text) return;
 
+            if (botKey === 'music') requestMusicMood(text);
             appendChatMessage(botKey, 'user', escapeHtml(text));
             input.value = '';
 
@@ -1746,6 +1922,7 @@
         }
 
         function sendQuickPrompt(botKey, promptText) {
+            if (botKey === 'music') requestMusicMood(promptText);
             appendChatMessage(botKey, 'user', escapeHtml(promptText));
             setTimeout(() => {
                 const reply = generateBotReply(botKey, promptText);
@@ -1757,6 +1934,81 @@
             const div = document.createElement('div');
             div.textContent = str;
             return div.innerHTML;
+        }
+
+        let currentMusicMood = 'Lo-fi study';
+        let isMusicPlaying = false;
+        let musicSynth = null;
+        let musicSequence = null;
+
+        function requestMusicMood(request) {
+            const query = request.toLowerCase();
+            currentMusicMood = query.includes('game') || query.includes('8-bit')
+                ? '8-bit game'
+                : query.includes('piano')
+                    ? 'Chill piano'
+                    : query.includes('lo-fi') || query.includes('study')
+                        ? 'Lo-fi study'
+                        : request.trim().slice(0, 48) || 'Lo-fi study';
+            document.getElementById('music-now-playing').textContent = `Puja's playlist • ${currentMusicMood}`;
+            if (isMusicPlaying) stopMusicPlayback();
+            startMusicPlayback();
+        }
+
+        async function startMusicPlayback() {
+            if (typeof Tone === 'undefined' || !Tone.Synth || !Tone.Sequence) {
+                appendChatMessage('music', 'bot', 'Audio playback is unavailable because the studio audio library did not load. You can still ask for game-night ideas or a music mood.');
+                return;
+            }
+
+            try {
+                if (isPodcastPlaying) togglePodcastPlay();
+                await Tone.start();
+                const isGameMood = currentMusicMood.toLowerCase().includes('game');
+                const notes = isGameMood
+                    ? ['C5', 'E5', 'G5', 'E5', 'D5', 'F5', 'A5', 'F5']
+                    : ['C4', 'G4', 'E4', 'G4', 'A4', 'E4', 'D4', 'G4'];
+                musicSynth = new Tone.Synth({
+                    oscillator: { type: isGameMood ? 'square' : 'triangle' },
+                    envelope: { attack: 0.02, decay: 0.18, sustain: 0.15, release: 0.35 }
+                }).toDestination();
+                musicSynth.volume.value = -16;
+                musicSequence = new Tone.Sequence((time, note) => {
+                    if (note) musicSynth.triggerAttackRelease(note, '8n', time);
+                }, notes, '8n').start(0);
+                Tone.Transport.bpm.value = isGameMood ? 112 : 78;
+                Tone.Transport.start();
+                isMusicPlaying = true;
+                document.getElementById('music-play-label').textContent = 'Pause';
+            } catch (error) {
+                stopMusicPlayback();
+                const reason = error instanceof Error ? error.message : 'Unknown audio error';
+                appendChatMessage('music', 'bot', `The music player could not start: ${escapeHtml(reason)}. Please check your browser's audio permission and try again.`);
+            }
+        }
+
+        function stopMusicPlayback() {
+            if (musicSequence) {
+                musicSequence.stop();
+                musicSequence.dispose();
+                musicSequence = null;
+            }
+            if (musicSynth) {
+                musicSynth.dispose();
+                musicSynth = null;
+            }
+            if (typeof Tone !== 'undefined') Tone.Transport.stop();
+            isMusicPlaying = false;
+            const playLabel = document.getElementById('music-play-label');
+            if (playLabel) playLabel.textContent = 'Play';
+        }
+
+        function toggleMusicPlayback() {
+            if (isMusicPlaying) {
+                stopMusicPlayback();
+            } else {
+                startMusicPlayback();
+            }
         }
 
         // ==========================================
@@ -2013,6 +2265,7 @@
         }
 
         function togglePodcastPlay() {
+            if (!isPodcastPlaying && isMusicPlaying) stopMusicPlayback();
             isPodcastPlaying = !isPodcastPlaying;
             const visualizer = document.getElementById('podcast-visualizer');
             const playIcon = document.getElementById('podcast-play-icon');
